@@ -1,0 +1,13 @@
+telemetry = false
+
+[install]
+minimumReleaseAge = 259200 # 3 days in seconds
+minimumReleaseAgeExcludes = ["@types/bun", "bun-types"]
+saveTextLockfile = true
+linker = "hoisted"
+
+[loader]
+".md" = "text"
+
+[run]
+bun = true

@@ -1,0 +1,8 @@
+# topic: nvidia-cn
+# domain entries: 4
+# sources:
+#   resources/bett-rules/domain/nvidia-cn.list
+DOMAIN-SUFFIX,geforce.cn
+DOMAIN-SUFFIX,gputechconf.cn
+DOMAIN-SUFFIX,nvidia.cn
+DOMAIN,cn.download.nvidia.com

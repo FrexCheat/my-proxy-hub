@@ -1,0 +1,12 @@
+# topic: stripe
+# domain entries: 8
+# sources:
+#   resources/bett-rules/domain/stripe.list
+DOMAIN-SUFFIX,link.com
+DOMAIN-SUFFIX,stripe.com
+DOMAIN-SUFFIX,stripecdn.com
+DOMAIN-SUFFIX,stripe.dev
+DOMAIN-SUFFIX,stripe.events
+DOMAIN-SUFFIX,stripe.global
+DOMAIN-SUFFIX,stripe-terminal-local-reader.net
+DOMAIN-SUFFIX,stripe.network

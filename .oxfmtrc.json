@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  "singleQuote": false,
+  "jsxSingleQuote": false,
+  "quoteProps": "as-needed",
+  "trailingComma": "all",
+  "semi": true,
+  "bracketSpacing": true,
+  "ignorePatterns": ["node_modules/**", "resources/**", "tools/**", "rules/**", "**/*.test.ts", "*.md"]
+}

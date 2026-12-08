@@ -1,0 +1,44 @@
+# topic: tiktok
+# ipcidr entries: 40
+# sources:
+#   resources/bett-rules/ipcidr/tiktok.list
+IP-CIDR,71.18.0.0/17,no-resolve
+IP-CIDR,71.18.128.0/18,no-resolve
+IP-CIDR,71.18.192.0/19,no-resolve
+IP-CIDR,71.18.224.0/23,no-resolve
+IP-CIDR,71.18.226.0/24,no-resolve
+IP-CIDR,71.18.228.0/22,no-resolve
+IP-CIDR,71.18.232.0/21,no-resolve
+IP-CIDR,71.18.240.0/20,no-resolve
+IP-CIDR,101.45.0.0/17,no-resolve
+IP-CIDR,101.45.128.0/18,no-resolve
+IP-CIDR,101.45.192.0/19,no-resolve
+IP-CIDR,101.45.224.0/20,no-resolve
+IP-CIDR,101.45.240.0/22,no-resolve
+IP-CIDR,101.45.245.0/24,no-resolve
+IP-CIDR,101.45.246.0/23,no-resolve
+IP-CIDR,101.45.248.0/22,no-resolve
+IP-CIDR,101.45.252.0/23,no-resolve
+IP-CIDR,101.45.254.0/24,no-resolve
+IP-CIDR,103.136.220.0/22,no-resolve
+IP-CIDR,130.44.212.0/22,no-resolve
+IP-CIDR,139.177.224.0/22,no-resolve
+IP-CIDR,139.177.228.0/24,no-resolve
+IP-CIDR,139.177.231.0/24,no-resolve
+IP-CIDR,139.177.232.0/21,no-resolve
+IP-CIDR,139.177.240.0/21,no-resolve
+IP-CIDR,139.177.248.0/23,no-resolve
+IP-CIDR,139.177.250.0/24,no-resolve
+IP-CIDR,139.177.253.0/24,no-resolve
+IP-CIDR,139.177.254.0/23,no-resolve
+IP-CIDR,147.160.176.0/20,no-resolve
+IP-CIDR,152.235.0.0/17,no-resolve
+IP-CIDR,192.64.14.0/23,no-resolve
+IP-CIDR,199.103.24.0/23,no-resolve
+IP-CIDR6,2001:fb0:1050::/44,no-resolve
+IP-CIDR6,2404:8d04:2640::/44,no-resolve
+IP-CIDR6,2404:8d04:4640::/44,no-resolve
+IP-CIDR6,2404:9dc0::/32,no-resolve
+IP-CIDR6,2602:f477::/40,no-resolve
+IP-CIDR6,2605:340::/32,no-resolve
+IP-CIDR6,2a00:4520::/44,no-resolve

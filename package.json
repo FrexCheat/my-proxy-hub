@@ -1,0 +1,22 @@
+{
+  "name": "my-proxy-hub",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "download": "bun run scripts/download.ts",
+    "setup-tools": "bun run scripts/setup-tools.ts",
+    "test": "bun test",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "typecheck": "bun check --no-script"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "typescript": "^7.0.2"
+  }
+}
