@@ -9,7 +9,7 @@
 
 `shadowrocket/ipcidr/*.list` 默认带有 `no-resolve`，如果需要按 DNS 解析结果匹配，请改用同目录下的 `*-resolve.list`
 
-| 主题 | 说明 | 内容格式 |
+| Topic | Desc | Format |
 | --- | --- | --- |
 | `private` | 私有地址 / 局域网 | DOMAIN、IPCIDR |
 | `fakeip-filter` | Fake-IP 过滤 | DOMAIN |
