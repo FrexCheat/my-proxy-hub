@@ -30,11 +30,19 @@ const rel = (p: string): string => relative(ROOT, p).split("\\").join("/");
 const isSourceType = (s: string): s is SourceType => (SOURCE_TYPES as readonly string[]).includes(s);
 
 /** One rule file. `topicDir` is the topic directory's name in the multi-file form, null for a flat `<topic>.<ext>`. */
-function resourceFile(vendor: string, type: SourceType, topicDir: string | null, entry: Dirent, parent: string): ResourceFile {
+function resourceFile(
+  vendor: string,
+  type: SourceType,
+  topicDir: string | null,
+  entry: Dirent,
+  parent: string,
+): ResourceFile {
   const path = join(parent, entry.name);
   const ext = extname(entry.name).toLowerCase();
   if (!entry.isFile() || !isSourceExt(ext)) {
-    throw new Error(`${rel(path)}: unsupported entry (supported files: ${SOURCE_EXTS.join(", ")}${topicDir === null ? ", or a topic directory of them" : ""})`);
+    throw new Error(
+      `${rel(path)}: unsupported entry (supported files: ${SOURCE_EXTS.join(", ")}${topicDir === null ? ", or a topic directory of them" : ""})`,
+    );
   }
   const stem = entry.name.slice(0, entry.name.length - ext.length);
   if (!NAME_RE.test(stem)) throw new Error(`${rel(path)}: invalid ${topicDir === null ? "topic" : "label"} name`);

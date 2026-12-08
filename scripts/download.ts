@@ -48,7 +48,9 @@ async function main(): Promise<void> {
   await Promise.all(Array.from({ length: Math.min(CONCURRENCY, jobs.length) }, worker));
 
   if (failures.length > 0) {
-    console.error(`\n${failures.length}/${jobs.length} downloads failed (existing files left untouched, nothing cleaned up):`);
+    console.error(
+      `\n${failures.length}/${jobs.length} downloads failed (existing files left untouched, nothing cleaned up):`,
+    );
     for (const f of failures) console.error(`  ${f}`);
     process.exit(1);
   }

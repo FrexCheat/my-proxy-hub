@@ -56,8 +56,10 @@ export function planDownloads(list: Source[], resourcesDir: string): PlannedDown
   for (const source of list) {
     const group = `${source.vendor}/${source.type}/${source.topic}`;
     if (source.vendor === "custom") throw new Error(`${group}: vendor "custom" is reserved for hand-written files`);
-    if (!NAME_RE.test(source.vendor) || !NAME_RE.test(source.topic)) throw new Error(`${group}: invalid vendor or topic name`);
-    if (!SOURCE_TYPES.includes(source.type)) throw new Error(`${group}: type must be one of ${SOURCE_TYPES.join(", ")}`);
+    if (!NAME_RE.test(source.vendor) || !NAME_RE.test(source.topic))
+      throw new Error(`${group}: invalid vendor or topic name`);
+    if (!SOURCE_TYPES.includes(source.type))
+      throw new Error(`${group}: type must be one of ${SOURCE_TYPES.join(", ")}`);
 
     let url: URL;
     try {
@@ -99,11 +101,17 @@ export function planDownloads(list: Source[], resourcesDir: string): PlannedDown
       }
       const clash = seen.get(label.toLowerCase());
       if (clash !== undefined) {
-        throw new Error(`${group}: label "${label}" belongs to both ${clash} and ${d.where}; set \`label\` on one of them`);
+        throw new Error(
+          `${group}: label "${label}" belongs to both ${clash} and ${d.where}; set \`label\` on one of them`,
+        );
       }
       seen.set(label.toLowerCase(), d.where);
       const { vendor, type, topic } = d.source;
-      planned.push({ source: d.source, path: join(resourcesDir, vendor, type, topic, `${label}${d.ext}`), id: `${group}/${label}` });
+      planned.push({
+        source: d.source,
+        path: join(resourcesDir, vendor, type, topic, `${label}${d.ext}`),
+        id: `${group}/${label}`,
+      });
     }
   }
   return planned;
@@ -141,7 +149,8 @@ export async function removeStaleFiles(resourcesDir: string, planned: PlannedDow
 
       // `<type>/<topic>/` directories (depth 2 below the vendor) go once empty; `<type>/` itself stays.
       const parent = dirname(file);
-      if (relative(vendorDir, parent).split(sep).length > 1 && (await readdir(parent)).length === 0) await rmdir(parent);
+      if (relative(vendorDir, parent).split(sep).length > 1 && (await readdir(parent)).length === 0)
+        await rmdir(parent);
     }
   }
   return removed.sort();
