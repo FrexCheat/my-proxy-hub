@@ -4,9 +4,9 @@ import { ensureMihomo } from "./lib/mihomo.ts";
 import { RESOURCES_DIR, RULES_DIR } from "./lib/paths.ts";
 import { renderTopic } from "./lib/render.ts";
 import { filterExcludedFiles, listResourceFiles, loadTopics } from "./lib/resources.ts";
-import { applyTopicsConfig } from "./lib/topics-config.ts";
+import { applyTopicsConfig, resolveExcludeTopics } from "./lib/topics-config.ts";
 import { Warnings } from "./lib/warnings.ts";
-import { excludeEntries, excludeFiles, groups } from "./topics.ts";
+import { excludeEntries, excludeFiles, excludeTopics, groups } from "./topics.ts";
 
 const CONCURRENCY = 8;
 /** Output is staged here and swapped in only when the whole build succeeded. */
@@ -44,6 +44,7 @@ async function main(): Promise<void> {
   const files = filterExcludedFiles(await listResourceFiles(RESOURCES_DIR), excludeFiles);
   const base = await loadTopics(files, warnings);
   const topics = applyTopicsConfig(base, { groups, excludeFiles, excludeEntries }, warnings);
+  const skipped = resolveExcludeTopics(topics, excludeTopics);
 
   const outputs: Output[] = [];
   const claimed = new Map<string, string>();
@@ -57,9 +58,11 @@ async function main(): Promise<void> {
   };
 
   for (const topic of [...topics.keys()].sort()) {
-    const r = renderTopic(topic, topics.get(topic)!, warnings);
+    const enabled = { mihomo: !skipped.mihomo.has(topic), shadowrocket: !skipped.shadowrocket.has(topic) };
+    const r = renderTopic(topic, topics.get(topic)!, warnings, enabled);
     add(topic, `mihomo/domain/${topic}.list`, r.mihomoDomain);
     add(topic, `mihomo/ipcidr/${topic}.list`, r.mihomoIpcidr);
+    add(topic, `mihomo/classical/${topic}.list`, r.mihomoClassical);
     add(topic, `shadowrocket/domain/${topic}.list`, r.shadowrocketDomain);
     add(topic, `shadowrocket/ipcidr/${topic}.list`, r.shadowrocketIpcidr);
     add(topic, `shadowrocket/ipcidr/${topic}-resolve.list`, r.shadowrocketIpcidrResolve);
@@ -70,8 +73,9 @@ async function main(): Promise<void> {
   try {
     for (const o of outputs) await Bun.write(join(STAGE_DIR, o.path), `${o.lines.join("\n")}\n`);
 
+    // Classical rule sets have no `.mrs` form; they stay text.
     const mrsJobs = outputs
-      .filter((o) => o.path.startsWith("mihomo/"))
+      .filter((o) => o.path.startsWith("mihomo/domain/") || o.path.startsWith("mihomo/ipcidr/"))
       .map((o) => ({
         behavior: o.path.startsWith("mihomo/domain/") ? ("domain" as const) : ("ipcidr" as const),
         path: join(STAGE_DIR, o.path),
@@ -88,7 +92,9 @@ async function main(): Promise<void> {
     await rm(STAGE_DIR, { recursive: true, force: true });
   }
 
-  const mrsCount = outputs.filter((o) => o.path.startsWith("mihomo/")).length;
+  const mrsCount = outputs.filter(
+    (o) => o.path.startsWith("mihomo/domain/") || o.path.startsWith("mihomo/ipcidr/"),
+  ).length;
   console.log(
     `built ${topics.size} topics from ${files.length} input files: ${outputs.length} list files, ${mrsCount} mrs files`,
   );

@@ -1,7 +1,7 @@
 import { cidrKey } from "./cidr.ts";
 import { domainKey } from "./domain.ts";
 import { parseEntryString } from "./parse.ts";
-import type { TopicData } from "./types.ts";
+import { PLATFORMS, type Platform, type TopicData } from "./types.ts";
 import type { Warnings } from "./warnings.ts";
 
 export interface Group {
@@ -17,27 +17,32 @@ export interface TopicsConfig {
   excludeEntries: Record<string, string[]>;
 }
 
+/** platform -> topics (or groups) that get no output for that platform. */
+export type ExcludeTopics = Record<Platform, string[]>;
+
+const classicalKey = (e: { type: string; value: string }): string => `${e.type}:${e.value}`;
+
 function applyExcludes(name: string, data: TopicData, items: string[], warnings: Warnings): void {
   const domainKeys = new Map<string, string>();
   const cidrKeys = new Map<string, string>();
+  const classicalKeys = new Map<string, string>();
   for (const raw of items) {
     const parsed = parseEntryString(raw);
     for (const d of parsed.domain) domainKeys.set(domainKey(d.kind, d.value), raw);
     for (const c of parsed.cidr) cidrKeys.set(cidrKey(c), raw);
+    for (const e of parsed.classical) classicalKeys.set(classicalKey(e), raw);
   }
   const used = new Set<string>();
-  data.domain = data.domain.filter((e) => {
-    const raw = domainKeys.get(domainKey(e.kind, e.value));
-    if (raw === undefined) return true;
-    used.add(raw);
-    return false;
-  });
-  data.cidr = data.cidr.filter((e) => {
-    const raw = cidrKeys.get(cidrKey(e));
-    if (raw === undefined) return true;
-    used.add(raw);
-    return false;
-  });
+  const keep = <T>(entries: T[], keyOf: (e: T) => string, keys: Map<string, string>): T[] =>
+    entries.filter((e) => {
+      const raw = keys.get(keyOf(e));
+      if (raw === undefined) return true;
+      used.add(raw);
+      return false;
+    });
+  data.domain = keep(data.domain, (e) => domainKey(e.kind, e.value), domainKeys);
+  data.cidr = keep(data.cidr, cidrKey, cidrKeys);
+  data.classical = keep(data.classical, classicalKey, classicalKeys);
   for (const raw of items) {
     if (!used.has(raw)) warnings.add("unused excludeEntries item", { file: "scripts/topics.ts", at: name }, raw);
   }
@@ -64,7 +69,7 @@ export function applyTopicsConfig(
 
   const result = new Map<string, TopicData>();
   for (const [name, data] of base) {
-    const copy: TopicData = { domain: [...data.domain], cidr: [...data.cidr] };
+    const copy: TopicData = { domain: [...data.domain], cidr: [...data.cidr], classical: [...data.classical] };
     const items = config.excludeEntries[name];
     if (items) applyExcludes(name, copy, items, warnings);
     result.set(name, copy);
@@ -73,7 +78,7 @@ export function applyTopicsConfig(
   for (const g of groupNames) {
     const group = config.groups[g]!;
     if (group.include.length === 0) throw new Error(`scripts/topics.ts: group "${g}" has an empty include list`);
-    const data: TopicData = { domain: [], cidr: [] };
+    const data: TopicData = { domain: [], cidr: [], classical: [] };
     for (const member of group.include) {
       const src = result.get(member);
       if (!src || member in config.groups) {
@@ -83,10 +88,30 @@ export function applyTopicsConfig(
       }
       data.domain.push(...src.domain);
       data.cidr.push(...src.cidr);
+      data.classical.push(...src.classical);
     }
     const items = config.excludeEntries[g];
     if (items) applyExcludes(g, data, items, warnings);
     result.set(g, data);
   }
   return result;
+}
+
+/**
+ * Checks `excludeTopics` against the final topics (base topics and groups) and returns, per platform,
+ * the topics that get no output there. Naming an unknown topic is an error.
+ */
+export function resolveExcludeTopics(
+  topics: ReadonlyMap<string, unknown>,
+  exclude: ExcludeTopics,
+): Record<Platform, Set<string>> {
+  const out = {} as Record<Platform, Set<string>>;
+  for (const platform of PLATFORMS) {
+    for (const topic of exclude[platform]) {
+      if (!topics.has(topic))
+        throw new Error(`scripts/topics.ts: excludeTopics.${platform} refers to unknown topic "${topic}"`);
+    }
+    out[platform] = new Set(exclude[platform]);
+  }
+  return out;
 }

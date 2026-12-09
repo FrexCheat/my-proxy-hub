@@ -1,12 +1,14 @@
 import { formatCidr, mergeCidrs } from "./cidr.ts";
 import { applyKeywordCover, dedupDomains, sortDomains } from "./domain.ts";
-import type { CidrEntry, DomainEntry, Origin, TopicData } from "./types.ts";
+import type { CidrEntry, ClassicalType, DomainEntry, Origin, Platform, TopicData } from "./types.ts";
 import type { Warnings } from "./warnings.ts";
 
 /** Lines of each output file. An empty array means the file is not written. */
 export interface RenderedTopic {
   mihomoDomain: string[];
   mihomoIpcidr: string[];
+  /** What a domain rule set cannot hold: DOMAIN-KEYWORD, DOMAIN-WILDCARD, DOMAIN-REGEX, PROCESS-NAME. Text only, no `.mrs`. */
+  mihomoClassical: string[];
   shadowrocketDomain: string[];
   /** `no-resolve` variant (`<topic>.list`). */
   shadowrocketIpcidr: string[];
@@ -14,7 +16,12 @@ export interface RenderedTopic {
   shadowrocketIpcidrResolve: string[];
 }
 
-function mihomoDomainLines(entries: DomainEntry[], warnings: Warnings): string[] {
+export const STAR_DROPPED =
+  "dropped (shadowrocket): `*` is exactly one label in mihomo but crosses dots in Shadowrocket, so there is no equivalent";
+export const unsupportedInShadowrocket = (type: ClassicalType): string =>
+  `dropped (shadowrocket): ${type} is not a supported rule type`;
+
+function mihomoDomainLines(entries: DomainEntry[]): string[] {
   const lines: string[] = [];
   for (const e of sortDomains(entries)) {
     switch (e.kind) {
@@ -28,73 +35,71 @@ function mihomoDomainLines(entries: DomainEntry[], warnings: Warnings): string[]
       case "sub":
         lines.push(`.${e.value}`);
         break;
+      // No domain rule-set form; they go to the classical list.
       case "keyword":
-        warnings.add("dropped (mihomo): DOMAIN-KEYWORD has no domain rule-set form", e.origin, e.value);
-        break;
       case "wildcard":
-        warnings.add("dropped (mihomo): DOMAIN-WILDCARD has no lossless domain rule-set form", e.origin, e.value);
         break;
     }
   }
   return lines;
 }
 
-export const APPROXIMATED =
-  "approximated (shadowrocket): `*` is one label in mihomo but crosses dots in DOMAIN-WILDCARD, so this matches more";
-export const ALL_STAR = "dropped (shadowrocket): a pattern of only `*` labels would match (nearly) every host";
-
-const isAllStar = (value: string): boolean => value.split(".").every((label) => label === "*");
+const CLASSICAL_ORDER = ["DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "DOMAIN-REGEX", "PROCESS-NAME"] as const;
 
 /**
- * Shadowrocket lines for a `suffix`, `sub` or `single` entry whose value has whole-label `*`.
- * mihomo's `*` is exactly one label and Shadowrocket's crosses dots, so DOMAIN-WILDCARD matches a superset of the original.
+ * Mihomo classical rule set: the rules a domain/ipcidr set cannot express. Taken from the raw entries, not the
+ * de-duplicated ones, so a keyword or wildcard is never dropped for being covered by a suffix in the domain set.
+ * Only identical lines are merged.
  */
-function wildcardLabelLines(e: DomainEntry, warnings: Warnings): string[] {
-  if (isAllStar(e.value)) {
-    warnings.add(ALL_STAR, e.origin, e.value);
-    return [];
+function mihomoClassicalLines(data: TopicData): string[] {
+  const found: { type: (typeof CLASSICAL_ORDER)[number]; value: string }[] = [];
+  for (const e of data.domain) {
+    if (e.kind === "keyword") found.push({ type: "DOMAIN-KEYWORD", value: e.value });
+    else if (e.kind === "wildcard") found.push({ type: "DOMAIN-WILDCARD", value: e.value });
   }
-  warnings.add(APPROXIMATED, e.origin, e.value);
-  if (e.kind === "suffix") return [`DOMAIN-WILDCARD,${e.value}`, `DOMAIN-WILDCARD,*.${e.value}`];
-  if (e.kind === "sub") return [`DOMAIN-WILDCARD,*.${e.value}`];
-  return [`DOMAIN-WILDCARD,${e.value}`];
+  for (const e of data.classical) found.push({ type: e.type, value: e.value });
+
+  const lines = new Map<string, { rank: number; value: string }>();
+  for (const f of found) lines.set(`${f.type},${f.value}`, { rank: CLASSICAL_ORDER.indexOf(f.type), value: f.value });
+  return [...lines.entries()]
+    .sort(([, a], [, b]) => a.rank - b.rank || (a.value < b.value ? -1 : a.value > b.value ? 1 : 0))
+    .map(([line]) => line);
 }
 
 function shadowrocketDomainLines(entries: DomainEntry[], warnings: Warnings): string[] {
-  // A Set: several entries can map to the same line (`*.x` and `.x`, or `+.x.*` next to `.x.*`).
-  const lines = new Set<string>();
-  const add = (...more: string[]) => {
-    for (const line of more) lines.add(line);
-  };
+  const lines: string[] = [];
   for (const e of sortDomains(applyKeywordCover(entries))) {
+    // A whole-label `*` of the mihomo domain-set syntax (`*.x`, `a.*.x`, `+.stun.*.*`); classical DOMAIN-WILDCARD is not one.
+    if (e.kind === "single" || ((e.kind === "suffix" || e.kind === "sub") && e.value.includes("*"))) {
+      warnings.add(STAR_DROPPED, e.origin, e.value);
+      continue;
+    }
     switch (e.kind) {
       case "exact":
-        add(`DOMAIN,${e.value}`);
+        lines.push(`DOMAIN,${e.value}`);
         break;
       case "keyword":
-        add(`DOMAIN-KEYWORD,${e.value}`);
+        lines.push(`DOMAIN-KEYWORD,${e.value}`);
         break;
       case "wildcard":
-        add(`DOMAIN-WILDCARD,${e.value}`);
+        lines.push(`DOMAIN-WILDCARD,${e.value}`);
         break;
       case "suffix":
-        add(...(e.value.includes("*") ? wildcardLabelLines(e, warnings) : [`DOMAIN-SUFFIX,${e.value}`]));
+        lines.push(`DOMAIN-SUFFIX,${e.value}`);
         break;
       // Shadowrocket's `*` crosses dots (verified on device), so `*.x` is exactly "subdomains of x".
       case "sub":
-        add(...(e.value.includes("*") ? wildcardLabelLines(e, warnings) : [`DOMAIN-WILDCARD,*.${e.value}`]));
-        break;
-      case "single":
-        add(...wildcardLabelLines(e, warnings));
+        lines.push(`DOMAIN-WILDCARD,*.${e.value}`);
         break;
     }
   }
-  return [...lines];
+  return lines;
 }
 
+/** Shadowrocket has one `IP-CIDR` type for both address families. */
 function shadowrocketCidrLines(entries: CidrEntry[], noResolve: boolean): string[] {
   const suffix = noResolve ? ",no-resolve" : "";
-  return entries.map((c) => `${c.v === 4 ? "IP-CIDR" : "IP-CIDR6"},${formatCidr(c)}${suffix}`);
+  return entries.map((c) => `IP-CIDR,${formatCidr(c)}${suffix}`);
 }
 
 /** Header of a Shadowrocket file: topic, entry count, and the input files that contributed entries of this kind. */
@@ -103,21 +108,43 @@ function header(topic: string, kind: string, count: number, entries: { origin: O
   return [`# topic: ${topic}`, `# ${kind} entries: ${count}`, "# sources:", ...files.map((f) => `#   ${f}`)];
 }
 
-export function renderTopic(topic: string, data: TopicData, warnings: Warnings): RenderedTopic {
+/**
+ * Renders one topic for the platforms in `enabled`; the others get empty output and no warnings.
+ * Normalization and de-duplication happen once, before the per-platform mapping.
+ */
+export function renderTopic(
+  topic: string,
+  data: TopicData,
+  warnings: Warnings,
+  enabled: Record<Platform, boolean> = { mihomo: true, shadowrocket: true },
+): RenderedTopic {
+  const out: RenderedTopic = {
+    mihomoDomain: [],
+    mihomoIpcidr: [],
+    mihomoClassical: [],
+    shadowrocketDomain: [],
+    shadowrocketIpcidr: [],
+    shadowrocketIpcidrResolve: [],
+  };
   const domains = dedupDomains(data.domain);
   const cidrs = mergeCidrs(data.cidr);
 
-  const srDomain = shadowrocketDomainLines(domains, warnings);
-  const srCidr = shadowrocketCidrLines(cidrs, true);
-  const srCidrResolve = shadowrocketCidrLines(cidrs, false);
+  if (enabled.mihomo) {
+    out.mihomoDomain = mihomoDomainLines(domains);
+    out.mihomoIpcidr = cidrs.map(formatCidr);
+    out.mihomoClassical = mihomoClassicalLines(data);
+  }
 
-  return {
-    mihomoDomain: mihomoDomainLines(domains, warnings),
-    mihomoIpcidr: cidrs.map(formatCidr),
-    shadowrocketDomain:
-      srDomain.length > 0 ? [...header(topic, "domain", srDomain.length, data.domain), ...srDomain] : [],
-    shadowrocketIpcidr: srCidr.length > 0 ? [...header(topic, "ipcidr", srCidr.length, data.cidr), ...srCidr] : [],
-    shadowrocketIpcidrResolve:
-      srCidrResolve.length > 0 ? [...header(topic, "ipcidr", srCidrResolve.length, data.cidr), ...srCidrResolve] : [],
-  };
+  if (enabled.shadowrocket) {
+    for (const e of data.classical) warnings.add(unsupportedInShadowrocket(e.type), e.origin, e.value);
+    const srDomain = shadowrocketDomainLines(domains, warnings);
+    const srCidr = shadowrocketCidrLines(cidrs, true);
+    const srCidrResolve = shadowrocketCidrLines(cidrs, false);
+    if (srDomain.length > 0)
+      out.shadowrocketDomain = [...header(topic, "domain", srDomain.length, data.domain), ...srDomain];
+    if (srCidr.length > 0) out.shadowrocketIpcidr = [...header(topic, "ipcidr", srCidr.length, data.cidr), ...srCidr];
+    if (srCidrResolve.length > 0)
+      out.shadowrocketIpcidrResolve = [...header(topic, "ipcidr", srCidrResolve.length, data.cidr), ...srCidrResolve];
+  }
+  return out;
 }

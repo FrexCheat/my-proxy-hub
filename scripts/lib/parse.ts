@@ -13,7 +13,6 @@ const KNOWN_UNSUPPORTED: Record<string, true> = Object.fromEntries(
     "RULE-SET",
     "MATCH",
     "FINAL",
-    "DOMAIN-REGEX",
     "URL-REGEX",
     "USER-AGENT",
     "DOMAIN-SET",
@@ -34,7 +33,6 @@ const KNOWN_UNSUPPORTED: Record<string, true> = Object.fromEntries(
     "IN-USER",
     "IN-NAME",
     "REMATCH-NAME",
-    "PROCESS-NAME",
     "PROCESS-NAME-WILDCARD",
     "PROCESS-NAME-REGEX",
     "PROCESS-PATH",
@@ -115,6 +113,19 @@ function parseClassicalLine(data: TopicData, raw: string, origin: Origin, warnin
       }
       return;
     }
+    case "PROCESS-NAME": {
+      const name = value.trim();
+      if (name === "") warnings.add("dropped: invalid process name", origin, raw);
+      else data.classical.push({ type: "PROCESS-NAME", value: name, origin });
+      return;
+    }
+    // A regex may contain commas, so everything after the type is the pattern.
+    case "DOMAIN-REGEX": {
+      const pattern = parts.slice(1).join(",").trim();
+      if (pattern === "") warnings.add("dropped: invalid domain regex", origin, raw);
+      else data.classical.push({ type: "DOMAIN-REGEX", value: pattern, origin });
+      return;
+    }
     case "IP-CIDR":
     case "IP-CIDR6":
       addCidr(data, value, origin, warnings);
@@ -155,15 +166,15 @@ export function parseFile(
  * Parses an `excludeEntries` item into normalized entries.
  * Accepts classical syntax (`DOMAIN-SUFFIX,x`, `IP-CIDR,1.2.3.0/24`), a bare CIDR, or domain-set syntax (`+.x`).
  */
-export function parseEntryString(raw: string): { domain: TopicData["domain"]; cidr: TopicData["cidr"] } {
-  const data: TopicData = { domain: [], cidr: [] };
+export function parseEntryString(raw: string): TopicData {
+  const data: TopicData = { domain: [], cidr: [], classical: [] };
   const origin: Origin = { file: "scripts/topics.ts", at: raw };
   const scratch = new Warnings();
   const s = raw.trim();
   if (s.includes(",")) parseClassicalLine(data, s, origin, scratch);
   else if (/^[0-9a-fA-F:.]+(\/\d+)?$/.test(s) && makeCidr(s, origin)) addCidr(data, s, origin, scratch);
   else parseDomainLine(data, s, origin, scratch);
-  if (data.domain.length === 0 && data.cidr.length === 0)
+  if (data.domain.length === 0 && data.cidr.length === 0 && data.classical.length === 0)
     throw new Error(`scripts/topics.ts: cannot parse excludeEntries item "${raw}"`);
-  return { domain: data.domain, cidr: data.cidr };
+  return data;
 }

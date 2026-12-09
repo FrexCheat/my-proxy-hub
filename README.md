@@ -12,7 +12,7 @@
 | Topic | Desc | Format |
 | --- | --- | --- |
 | `private` | 私有地址 / 局域网 | DOMAIN、IPCIDR |
-| `fakeip-filter` | Fake-IP 过滤 | DOMAIN |
+| `fakeip-filter` | Fake-IP 过滤（仅 Mihomo） | DOMAIN |
 | `category-ads` | 广告与追踪 | DOMAIN |
 | `bilibili` | 哔哩哔哩 | DOMAIN、IPCIDR |
 | `douyin` | 抖音 | DOMAIN |
@@ -79,7 +79,8 @@ resources/<vendor>/<type>/<topic>/<label>.<ext>
 
 `classical` 输入的处理：
 
-- 已知但无法表达为 domain/ipcidr 规则集的类型（如 `PROCESS-NAME`、`GEOIP`、`IP-ASN`、`AND`）会被丢弃并输出警告
+- 支持 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`DOMAIN-WILDCARD`、`DOMAIN-REGEX`、`PROCESS-NAME`、`IP-CIDR`、`IP-CIDR6`
+- 其余已知类型（如 `GEOIP`、`IP-ASN`、`AND`）会被丢弃并输出警告
 - 无效条目、无法无损映射的条目会输出警告但不阻断构建，构建结束后会统一汇总
 
 ### 输出
@@ -90,8 +91,9 @@ resources/<vendor>/<type>/<topic>/<label>.<ext>
 | `rules/mihomo/domain/<topic>.mrs` | 同上，Mihomo 二进制格式 |
 | `rules/mihomo/ipcidr/<topic>.list` | 纯 CIDR，IPv4 与 IPv6 混合 |
 | `rules/mihomo/ipcidr/<topic>.mrs` | 同上，Mihomo 二进制格式 |
+| `rules/mihomo/classical/<topic>.list` | Mihomo classical 规则集：`DOMAIN-KEYWORD`、`DOMAIN-WILDCARD`、`DOMAIN-REGEX`、`PROCESS-NAME`；没有 `.mrs` |
 | `rules/shadowrocket/domain/<topic>.list` | `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`DOMAIN-WILDCARD` |
-| `rules/shadowrocket/ipcidr/<topic>.list` | `IP-CIDR` / `IP-CIDR6`，每条带 `,no-resolve` |
+| `rules/shadowrocket/ipcidr/<topic>.list` | `IP-CIDR`（IPv4 与 IPv6 都用它），每条带 `,no-resolve` |
 | `rules/shadowrocket/ipcidr/<topic>-resolve.list` | 同上，不带 `no-resolve` |
 
 `rules/mihomo/` 和 `rules/shadowrocket/` 会在每次构建成功后整体替换；某一类没有条目时不会生成对应文件
@@ -115,30 +117,45 @@ export const sources: Source[] = [
 
 ### `scripts/topics.ts`
 
-在自动合并之外追加组合与排除规则：
+在自动合并之外追加排除与组合规则，按下表顺序生效：
+
+| 阶段 | 常量 | 作用时机 | 对象与匹配方式 |
+| --- | --- | --- | --- |
+| 1 | `excludeFiles` | 解析之前 | 输入文件；按 `vendor/type/topic`（该来源该 topic 的所有文件，单文件或目录均可）或 `vendor/type/topic/label`（目录中的某一个文件）匹配，不带扩展名；匹配不到会报错 |
+| 2 | `excludeEntries` | 各来源合并之后、建 `groups` 之前 | 某个 topic 的条目；按规范化后的类型与值精确匹配，不含子域（后缀规则不会删掉它的子域名）；支持 classical 与 domain 语法；没有删掉任何条目的项会输出警告 |
+| 3 | `groups` | 阶段 2 之后 | 用已有的基础 topic 拼出新 topic，成员不能是其他 group；基础 topic 上的排除会带入 group |
+| 3b | `excludeEntries`（键为 group 名） | group 建好之后 | 只影响该 group，不影响它的成员 |
+| 4 | `excludeTopics` | 最后，作用于输出 | 按平台跳过整个 topic（或 group）的输出；写了不存在的 topic 会报错 |
+
+去重和各平台的转换发生在以上全部之后，范围是单个 topic。
 
 ```ts
+export const excludeFiles = ["acme/domain/foo", "acme/domain/bar/legacy"];
+
+export const excludeEntries = {
+  google: ["DOMAIN-SUFFIX,example.com", "PROCESS-NAME,curl"],
+};
+
 export const groups = {
   // openai: { include: ["ai", "github"] },
 };
 
-export const excludeFiles = ["acme/domain/foo"];
-
-export const excludeEntries = {
-  google: ["DOMAIN-SUFFIX,example.com"],
+export const excludeTopics = {
+  mihomo: [],
+  shadowrocket: ["fakeip-filter"],
 };
 ```
 
-- `groups`：从已有 `topic` 拼出新 `topic`
-- `excludeFiles`：按 `vendor/type/topic` 或 `vendor/type/topic/label` 排除输入文件
-- `excludeEntries`：在合并后、去重前删除指定条目；支持 classical 语法和 domain 语法
+`excludeTopics` 只影响输出：被排除平台的 topic 仍然可以被 group 引用，group 在该平台的输出照常包含它的条目；该 topic 在被排除平台上的警告也不再输出。
 
-## 域名规则转换
+## 规则转换
 
-- Shadowrocket 中只由 `*` 组成的模式（如 `*`、`*.*`）会匹配几乎所有域名，所以默认丢弃并输出警告
-- Shadowrocket 中没有单层通配符，单层 `*` 匹配转换为 `DOMAIN-WILDCARD` 时，范围会比原规则更大，所以会在构建时标记为 `approximated`
-- `DOMAIN-KEYWORD` 和 `DOMAIN-WILDCARD` 无法无损转换到 Mihomo Domain Rule Set，只出现在 Shadowrocket 输出中，Mihomo 侧会丢弃并警告
-- 去重范围为单个 `topic`：相同条目、被后缀覆盖的域名、相邻或包含的 CIDR 会被合并
+- Mihomo domain 规则集只含 `DOMAIN`、`DOMAIN-SUFFIX` 及其通配形式；`DOMAIN-KEYWORD`、`DOMAIN-WILDCARD`、`DOMAIN-REGEX`、`PROCESS-NAME` 无法放进去，改写入 `rules/mihomo/classical/<topic>.list`（只合并完全相同的行，不因被后缀覆盖而删除）
+- `DOMAIN-WILDCARD,*.x` 与 Mihomo 的 `.x` 等价，按 `.x` 写入 domain 规则集
+- Shadowrocket 支持 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`DOMAIN-WILDCARD`、`IP-CIDR`，原样保留；`DOMAIN-REGEX`、`PROCESS-NAME` 丢弃并输出警告
+- Shadowrocket 不区分 `IP-CIDR` 与 `IP-CIDR6`，IPv6 也写作 `IP-CIDR`；Mihomo 的 ipcidr 规则集本来就是纯 CIDR
+- Mihomo domain 规则集里的单层 `*`（如 `*.lan`、`a.*.x`、`+.stun.*.*`）只匹配一层，而 Shadowrocket 的 `*` 可以跨越 `.`，没有等价写法，所以 Shadowrocket 侧一律丢弃并输出警告；`DOMAIN-WILDCARD` 不受影响
+- 去重范围为单个 `topic`：相同条目、被后缀覆盖的域名、相邻或包含的 CIDR 会被合并；Shadowrocket 的 `DOMAIN-KEYWORD` 会同时去掉包含它的条目
 
 ## PRs
 

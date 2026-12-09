@@ -123,7 +123,7 @@ export async function loadTopics(files: ResourceFile[], warnings: Warnings): Pro
     lowerToName.set(lower, f.topic);
 
     let data = topics.get(f.topic);
-    if (!data) topics.set(f.topic, (data = { domain: [], cidr: [] }));
+    if (!data) topics.set(f.topic, (data = { domain: [], cidr: [], classical: [] }));
     parseFile(data, await Bun.file(f.path).text(), f.rel, f.ext, f.type, warnings);
   }
   return topics;

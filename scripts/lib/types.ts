@@ -23,6 +23,18 @@ export interface DomainEntry {
   origin: Origin;
 }
 
+/**
+ * Rule types that have no domain/ipcidr rule-set form and are kept only for Mihomo's classical rule set.
+ * (DOMAIN-KEYWORD and DOMAIN-WILDCARD go there too, but live in {@link DomainEntry} because Shadowrocket supports them.)
+ */
+export type ClassicalType = "PROCESS-NAME" | "DOMAIN-REGEX";
+
+export interface ClassicalEntry {
+  type: ClassicalType;
+  value: string;
+  origin: Origin;
+}
+
 export interface CidrEntry {
   v: 4 | 6;
   addr: bigint;
@@ -33,7 +45,11 @@ export interface CidrEntry {
 export interface TopicData {
   domain: DomainEntry[];
   cidr: CidrEntry[];
+  classical: ClassicalEntry[];
 }
+
+export type Platform = "mihomo" | "shadowrocket";
+export const PLATFORMS: readonly Platform[] = ["mihomo", "shadowrocket"];
 
 export type SourceType = "classical" | "domain" | "ipcidr";
 export const SOURCE_TYPES: readonly SourceType[] = ["classical", "domain", "ipcidr"];

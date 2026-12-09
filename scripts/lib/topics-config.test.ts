@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { deflateRawSync } from "node:zlib";
 import { extractExeFromZip, mihomoAssetName } from "./mihomo.ts";
 import { parseFile } from "./parse.ts";
-import { applyTopicsConfig } from "./topics-config.ts";
+import { applyTopicsConfig, resolveExcludeTopics } from "./topics-config.ts";
 import type { TopicData } from "./types.ts";
 import { Warnings } from "./warnings.ts";
 
@@ -10,7 +10,7 @@ function base(spec: Record<string, string>): Map<string, TopicData> {
   const map = new Map<string, TopicData>();
   const warnings = new Warnings();
   for (const [name, text] of Object.entries(spec)) {
-    const data: TopicData = { domain: [], cidr: [] };
+    const data: TopicData = { domain: [], cidr: [], classical: [] };
     parseFile(data, text, `resources/v/classical/${name}.list`, ".list", "classical", warnings);
     map.set(name, data);
   }
@@ -56,6 +56,23 @@ describe("applyTopicsConfig", () => {
     expect(values(input.get("a")!)).toEqual(["exact:a.com"]);
   });
 
+  test("process and regex rules are members of groups and can be excluded", () => {
+    const warnings = new Warnings();
+    const out = applyTopicsConfig(
+      base({ a: "PROCESS-NAME,curl\nPROCESS-NAME,wget\nDOMAIN-REGEX,^a$", b: "PROCESS-NAME,curl" }),
+      config({
+        groups: { ab: { include: ["a", "b"] } },
+        excludeEntries: { a: ["PROCESS-NAME,wget", "DOMAIN-REGEX,^zzz$"], ab: ["PROCESS-NAME,curl"] },
+      }),
+      warnings,
+    );
+    const classical = (name: string) => out.get(name)!.classical.map((e) => `${e.type}:${e.value}`);
+    expect(classical("a")).toEqual(["PROCESS-NAME:curl", "DOMAIN-REGEX:^a$"]);
+    expect(classical("b")).toEqual(["PROCESS-NAME:curl"]);
+    expect(classical("ab")).toEqual(["DOMAIN-REGEX:^a$"]);
+    expect(warnings.counts()).toEqual({ "unused excludeEntries item": { "scripts/topics.ts": 1 } });
+  });
+
   test("configuration mistakes fail loudly", () => {
     const run = (c: Parameters<typeof config>[0]) => () => applyTopicsConfig(base({ a: "DOMAIN,a.com" }), config(c), new Warnings());
     expect(run({ groups: { a: { include: ["a"] } } })).toThrow("collides");
@@ -64,6 +81,23 @@ describe("applyTopicsConfig", () => {
     expect(run({ groups: { g: { include: [] } } })).toThrow("empty include");
     expect(run({ groups: { g: { include: ["a"] }, h: { include: ["g"] } } })).toThrow('includes "g"');
     expect(run({ excludeEntries: { nope: ["DOMAIN,a.com"] } })).toThrow('unknown topic "nope"');
+  });
+});
+
+describe("resolveExcludeTopics", () => {
+  const topics = new Map([["a", 1], ["g", 2]]);
+
+  test("returns the topics to skip per platform; groups can be named", () => {
+    const r = resolveExcludeTopics(topics, { mihomo: ["g"], shadowrocket: ["a", "g"] });
+    expect([...r.mihomo]).toEqual(["g"]);
+    expect([...r.shadowrocket].sort()).toEqual(["a", "g"]);
+  });
+
+  test("an unknown topic is an error naming the platform", () => {
+    expect(() => resolveExcludeTopics(topics, { mihomo: [], shadowrocket: ["nope"] })).toThrow(
+      'excludeTopics.shadowrocket refers to unknown topic "nope"',
+    );
+    expect(() => resolveExcludeTopics(topics, { mihomo: ["A"], shadowrocket: [] })).toThrow("excludeTopics.mihomo");
   });
 });
 

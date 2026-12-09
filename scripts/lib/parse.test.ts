@@ -4,10 +4,16 @@ import type { SourceType, TopicData } from "./types.ts";
 import { Warnings } from "./warnings.ts";
 
 function parse(text: string, ext: string, type: SourceType, file = "resources/v/t/x") {
-  const data: TopicData = { domain: [], cidr: [] };
+  const data: TopicData = { domain: [], cidr: [], classical: [] };
   const warnings = new Warnings();
   parseFile(data, text, file, ext, type, warnings);
-  return { data, warnings, domains: data.domain.map((e) => `${e.kind}:${e.value}`), cidrs: data.cidr.length };
+  return {
+    data,
+    warnings,
+    domains: data.domain.map((e) => `${e.kind}:${e.value}`),
+    cidrs: data.cidr.length,
+    classical: data.classical.map((e) => `${e.type}:${e.value}`),
+  };
 }
 
 describe("extractLines", () => {
@@ -63,11 +69,33 @@ describe("classical parsing", () => {
     expect(r.warnings.total).toBe(0);
   });
 
+  test("PROCESS-NAME and DOMAIN-REGEX are kept as written; a regex may contain commas", () => {
+    const r = parse(
+      ["PROCESS-NAME,curl", "process-name,Some App.exe", "DOMAIN-REGEX,^(a|b),c\\.example\\.com$", "DOMAIN-REGEX,^x$,extra"].join("\n"),
+      ".list",
+      "classical",
+    );
+    expect(r.classical).toEqual([
+      "PROCESS-NAME:curl",
+      "PROCESS-NAME:Some App.exe",
+      "DOMAIN-REGEX:^(a|b),c\\.example\\.com$",
+      "DOMAIN-REGEX:^x$,extra",
+    ]);
+    expect(r.domains).toEqual([]);
+    expect(r.warnings.total).toBe(0);
+  });
+
+  test("an empty process name or regex is dropped", () => {
+    const r = parse("PROCESS-NAME,\nDOMAIN-REGEX,", ".list", "classical");
+    expect(r.classical).toEqual([]);
+    expect(Object.keys(r.warnings.counts()).sort()).toEqual(["dropped: invalid domain regex", "dropped: invalid process name"]);
+  });
+
   test("known but inexpressible types are dropped with a warning naming file and position", () => {
-    const r = parse("PROCESS-NAME,curl\nGEOIP,CN\nDOMAIN,a.com\nAND,((DOMAIN,a.com),(NETWORK,UDP))\nprocess-name,wget", ".list", "classical", "resources/v/classical/t.list");
+    const r = parse("IP-ASN,13335\nGEOIP,CN\nDOMAIN,a.com\nAND,((DOMAIN,a.com),(NETWORK,UDP))\nip-asn,15169", ".list", "classical", "resources/v/classical/t.list");
     expect(r.domains).toEqual(["exact:a.com"]);
     expect(r.warnings.counts()).toEqual({
-      "dropped: unsupported rule type PROCESS-NAME": { "resources/v/classical/t.list": 2 },
+      "dropped: unsupported rule type IP-ASN": { "resources/v/classical/t.list": 2 },
       "dropped: unsupported rule type GEOIP": { "resources/v/classical/t.list": 1 },
       "dropped: unsupported rule type AND": { "resources/v/classical/t.list": 1 },
     });
@@ -117,10 +145,11 @@ describe("parseEntryString", () => {
     expect(parseEntryString("example.com").domain[0]).toMatchObject({ kind: "exact" });
     expect(parseEntryString("1.2.3.4/24").cidr[0]).toMatchObject({ v: 4, len: 24, addr: 0x01020300n });
     expect(parseEntryString("IP-CIDR,10.0.0.0/8,no-resolve").cidr).toHaveLength(1);
+    expect(parseEntryString("PROCESS-NAME,curl").classical[0]).toMatchObject({ type: "PROCESS-NAME", value: "curl" });
   });
 
   test("garbage is an error", () => {
     expect(() => parseEntryString("a b c")).toThrow("cannot parse");
-    expect(() => parseEntryString("PROCESS-NAME,curl")).toThrow("cannot parse");
+    expect(() => parseEntryString("GEOIP,CN")).toThrow("cannot parse");
   });
 });
