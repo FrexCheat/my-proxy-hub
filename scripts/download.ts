@@ -5,6 +5,7 @@ import { RESOURCES_DIR } from "./lib/paths.ts";
 import { sources } from "./sources.ts";
 
 const CONCURRENCY = 8;
+const DELAY_MS = 500;
 
 /** Fetches one source into a temp file and moves it over the old copy only on success. */
 async function download({ source, path }: PlannedDownload): Promise<void> {
@@ -31,7 +32,8 @@ async function main(): Promise<void> {
 
   const failures: string[] = [];
   let next = 0;
-  const worker = async () => {
+  const worker = async (workerIndex: number) => {
+    await Bun.sleep(workerIndex * 150);
     for (let job = jobs[next++]; job; job = jobs[next++]) {
       try {
         await download(job);
@@ -43,9 +45,12 @@ async function main(): Promise<void> {
         failures.push(`${job.id} <- ${url.origin}${url.pathname}: ${msg}`);
         console.error(`FAIL ${job.id}: ${msg}`);
       }
+      if (next < jobs.length) {
+        await Bun.sleep(DELAY_MS);
+      }
     }
   };
-  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, jobs.length) }, worker));
+  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, jobs.length) }, (_, i) => worker(i)));
 
   if (failures.length > 0) {
     console.error(
