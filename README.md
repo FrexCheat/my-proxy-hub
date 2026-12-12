@@ -5,20 +5,20 @@
 ![Bun](https://img.shields.io/badge/Bun-build-fbf0df)
 [![jsdelivr stats](https://data.jsdelivr.com/v1/package/gh/FrexCheat/my-proxy-hub/badge?style=rounded)](https://www.jsdelivr.com/package/gh/FrexCheat/my-proxy-hub)
 
-## 规则速览
+## 规则列表
 
 `shadowrocket/ipcidr/*.list` 默认带有 `no-resolve`，如果需要按 DNS 解析结果匹配，请改用同目录下的 `*-resolve.list`
 
 | Topic | Desc | Format |
 | --- | --- | --- |
-| `private` | 私有地址 / 局域网 | DOMAIN、IPCIDR |
-| `fakeip-filter` | Fake-IP 过滤（仅 Mihomo） | DOMAIN |
+| `private` | 私有地址 | DOMAIN、IPCIDR |
+| `fakeip-filter` | Fake-IP 过滤（Mihomo Only） | DOMAIN |
 | `category-ads` | 广告与追踪 | DOMAIN |
 | `bilibili` | 哔哩哔哩 | DOMAIN、IPCIDR |
 | `douyin` | 抖音 | DOMAIN |
-| `geolocation-cn` | CN | DOMAIN |
-| `cn` | CN 域名与 IP | DOMAIN、IPCIDR |
-| `games-cn` | CN 游戏 | DOMAIN |
+| `cn` | CN | DOMAIN、IPCIDR |
+| `geolocation-cn` | CN (GeoLocation) | DOMAIN |
+| `games-cn` | CN 游戏服务 | DOMAIN |
 | `games-download-cn` | CN 游戏下载 | DOMAIN |
 | `apple-cn` | Apple CN | DOMAIN |
 | `nvidia-cn` | NVIDIA CN | DOMAIN |
@@ -34,28 +34,33 @@
 | `tiktok` | TikTok | DOMAIN、IPCIDR |
 | `youtube` | YouTube | DOMAIN |
 | `twitch` | Twitch | DOMAIN |
-| `emby` | Emby 媒体服务 | DOMAIN |
+| `emby` | Emby 流媒体 | DOMAIN |
 | `netflix` | Netflix | DOMAIN、IPCIDR |
 | `spotify` | Spotify | DOMAIN、IPCIDR |
 | `telegram` | Telegram | DOMAIN、IPCIDR |
-| `twitter` | X / Twitter | DOMAIN、IPCIDR |
+| `twitter` | X | DOMAIN、IPCIDR |
 | `discord` | Discord | DOMAIN |
-| `meta` | Meta 系 | DOMAIN |
+| `meta` | Meta | DOMAIN |
 | `paypal` | PayPal | DOMAIN |
 | `stripe` | Stripe | DOMAIN |
 | `geolocation-!cn` | 非 CN | DOMAIN |
 
 ## 构建与更新
 
-| 命令 | 作用 |
-| --- | --- |
-| `bun install` | 安装开发依赖 |
-| `bun run download` | 下载 `scripts/sources.ts` 中的上游规则到 `resources/` |
-| `bun run setup-tools` | 下载固定版本的 Mihomo 到 `tools/` |
-| `bun run build` | 从 `resources/` 生成 `rules/`；缺少 Mihomo 时自动下载 |
-| `bun test` | 单元测试 |
+```bash
+# 安装依赖
+bun install
+# 下载 scripts/sources.ts 中的上游规则到 resources/
+bun run download
+# 下载固定版本的 Mihomo 到 tools/
+bun run setup-tools
+# 生成 rules (Mihomo 缺省自动下载)
+bun run build
+# 单元测试
+bun test
+```
 
-## 输入输出约定
+## 输入输出格式
 
 ### 输入
 
@@ -90,7 +95,7 @@ resources/<vendor>/<type>/<topic>/<label>.<ext>
 | `rules/shadowrocket/ipcidr/<topic>.list` | `IP-CIDR`，每条带 `,no-resolve` |
 | `rules/shadowrocket/ipcidr/<topic>-resolve.list` | 同上，不带 `no-resolve` |
 
-`rules/mihomo/` 和 `rules/shadowrocket/` 会在每次构建成功后整体替换；某一类没有条目时不会生成对应文件
+`rules/mihomo/` 和 `rules/shadowrocket/` 会在每次构建成功后整体替换，某一类没有条目时不会生成对应文件
 
 ## 配置
 
@@ -130,27 +135,30 @@ export const sources: Source[] = [
 
 在自动合并之外追加排除与组合规则，按下表顺序生效：
 
-| 阶段 | 常量 | 作用时机 | 匹配方式 |
-| --- | --- | --- | --- |
-| 1 | `excludeFiles` | 解析之前 | 按 `vendor/type/topic`（单文件或目录均可）或 `vendor/type/topic/label` 匹配，不带扩展名 |
-| 2 | `excludeEntries` | 各来源合并之后 | 按规范化后的类型与值精确匹配，支持 classical 与 domain 语法，没有匹配的项会输出警告 |
-| 3a | `groups` | 阶段 2 之后 | 用已有的基础 topic 拼出新 topic，成员不能是 group |
-| 3b | `excludeEntries` | group 建好之后 | 只影响该 group，不影响它的成员 |
-| 4 | `excludeTopics` | 作用于输出 | 按平台跳过整个 topic（或 group）的输出 |
+| 常量 | 作用时机 | 匹配方式 |
+| --- | --- | --- |
+| `excludeFiles` | resources 解析前 | 按 `vendor/type/topic`（单文件或目录均可）或 `vendor/type/topic/label` 匹配，不带扩展名 |
+| `excludeEntries` | resources 合并后 | 按规范化后的类型与值精确匹配，支持 classical 与 domain 语法，没有匹配的项会输出警告 |
+| `groups` | excludeEntries 后 | 用已有的 topic 合并新的 topic |
+| `excludeEntries` | group 合并后 | 同上 excludeEntries |
+| `excludeTopics` | rules 转换输出前 | 按平台跳过整个 topic（或 group）的输出 |
 
 去重和各平台的转换发生在以上流程之后，范围是单个 topic
 
 ```ts
-export const excludeFiles = ["acme/domain/foo", "acme/domain/bar/legacy"];
-export const excludeEntries = {
-  google: ["DOMAIN-SUFFIX,example.com"],
-};
+export const excludeFiles = [
+  "acme/domain/foo",
+  "acme/domain/bar/legacy"
+];
 export const groups = {
   openai: { include: ["ai", "github"] },
 };
 export const excludeTopics = {
   mihomo: [],
   shadowrocket: ["fakeip-filter"],
+};
+export const excludeEntries = {
+  google: ["DOMAIN-SUFFIX,example.com"],
 };
 ```
 
@@ -160,26 +168,27 @@ export const excludeTopics = {
 
 ### Mihomo
 
-- domain 规则集只含 `DOMAIN`、`DOMAIN-SUFFIX` 及其通配形式，`DOMAIN-KEYWORD`、`DOMAIN-WILDCARD`、`DOMAIN-REGEX`、`PROCESS-NAME` 只写入 `rules/mihomo/classical/<topic>.list` (只去重相同条目)
-- classical 规则集中的 `DOMAIN-WILDCARD,*.x` 与 Mihomo 的 `.x` 等价，Mihomo 按 `.x` 写入 domain 规则集
+- classical 规则集中的 `DOMAIN-KEYWORD`、`DOMAIN-WILDCARD`、`DOMAIN-REGEX`、`PROCESS-NAME` 写入 `rules/mihomo/classical/<topic>.list` (只去重完全相同的条目)
+- classical 规则集中的 `DOMAIN-WILDCARD,*.x` 与 Mihomo 的 `.x` 等价，将会按 `.x` 写入 domain 规则集
+- domain 规则集只含 `DOMAIN`、`DOMAIN-SUFFIX` 及其通配形式
 - 去重范围为单个 `topic`，相同条目、被后缀覆盖的域名、相邻或包含的 CIDR 会被合并
 
 ### Shadowrocket
 
-- classical 规则集中的 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`DOMAIN-WILDCARD`、`IP-CIDR` 并原样保留，`DOMAIN-REGEX`、`PROCESS-NAME` 丢弃并输出警告
-- domain 规则集中的单层 `*`（如 `*.lan`、`a.*.x`、`+.stun.*.*`）只匹配一层，而 Shadowrocket 的 `*` 可以跨越 `.`，没有等价写法，所以 Shadowrocket 一律丢弃并输出警告
+- classical 规则集中的 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`DOMAIN-WILDCARD`、`IP-CIDR` 会被原样保留，`DOMAIN-REGEX`、`PROCESS-NAME` 会被丢弃并输出警告
+- domain 规则集中的单层 `*` 通配符（如 `*.lan`、`a.*.x`、`+.stun.*.*`）只匹配一层，而 Shadowrocket 的 `*` 可以跨越 `.`，没有严格等价的写法，所以会被丢弃并输出警告
 - 去重范围为单个 `topic`，相同条目、被后缀覆盖的域名、相邻或包含的 CIDR 会被合并，`DOMAIN-KEYWORD` 会同时去掉包含它的条目
 
 ## PRs
 
 - 新增上游规则：编辑 `scripts/sources.ts`，然后运行 `bun run download && bun run build`
-- 自定义规则：放到 `resources/custom/<type>/<topic>.list`
+- 自定义规则：`resources/custom/<type>/<topic>.list`
 - 组合规则或排除条目：编辑 `scripts/topics.ts`
 - 禁止直接修改 `rules/`，它会在下次构建时被重建
 - 提交前运行：
 
   ```bash
-  bun run fmt:check
+  bun run fmt
   bun run lint
   bun run typecheck
   bun test
@@ -195,4 +204,4 @@ export const excludeTopics = {
 
 ## 声明
 
-本仓库不提供代理或服务，仅用于规则整理与学习，请遵守所在地区的法律法规
+本仓库不提供任何代理或代理服务，仅用于规则整理与学习，请遵守所在地区的法律法规
