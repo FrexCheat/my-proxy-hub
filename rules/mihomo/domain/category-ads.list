@@ -104,6 +104,9 @@ apilog-web.acfun.cn
 +.fzlm.org.cn
 +.pangle.cn
 +.logger.qmai.cn
++.ad.qtfm.cn
++.ad-cdn.qtfm.cn
++.adlaunch.qtfm.cn
 +.adtrack.quark.cn
 +.applog.lc.quark.cn
 +.track.lc.quark.cn
@@ -1135,6 +1138,7 @@ mc.yango.com
 sentry.hetzner.company
 +.ad.qingting.fm
 +.ad-cdn.qingting.fm
++.adlaunch.qingting.fm
 sentry.dev-my.games
 +.go2.global
 +.adtrafficquality.google

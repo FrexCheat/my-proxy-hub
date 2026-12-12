@@ -1,5 +1,5 @@
 # topic: category-ads
-# domain entries: 1400
+# domain entries: 1404
 # sources:
 #   resources/bett-rules/domain/category-ads.list
 DOMAIN-SUFFIX,adsgram.ai
@@ -108,6 +108,9 @@ DOMAIN-SUFFIX,fanzha.org.cn
 DOMAIN-SUFFIX,fzlm.org.cn
 DOMAIN-SUFFIX,pangle.cn
 DOMAIN-SUFFIX,logger.qmai.cn
+DOMAIN-SUFFIX,ad.qtfm.cn
+DOMAIN-SUFFIX,ad-cdn.qtfm.cn
+DOMAIN-SUFFIX,adlaunch.qtfm.cn
 DOMAIN-SUFFIX,adtrack.quark.cn
 DOMAIN-SUFFIX,applog.lc.quark.cn
 DOMAIN-SUFFIX,track.lc.quark.cn
@@ -1139,6 +1142,7 @@ DOMAIN-SUFFIX,syh.zybang.com
 DOMAIN,sentry.hetzner.company
 DOMAIN-SUFFIX,ad.qingting.fm
 DOMAIN-SUFFIX,ad-cdn.qingting.fm
+DOMAIN-SUFFIX,adlaunch.qingting.fm
 DOMAIN,sentry.dev-my.games
 DOMAIN-SUFFIX,go2.global
 DOMAIN-SUFFIX,adtrafficquality.google

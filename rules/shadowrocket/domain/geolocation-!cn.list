@@ -1,5 +1,5 @@
 # topic: geolocation-!cn
-# domain entries: 35083
+# domain entries: 35086
 # sources:
 #   resources/bett-rules/domain/geolocation-!cn.list
 DOMAIN-SUFFIX,aaa
@@ -26011,11 +26011,13 @@ DOMAIN-SUFFIX,gettyimages.hk
 DOMAIN-SUFFIX,google.hk
 DOMAIN-SUFFIX,ecert.gov.hk
 DOMAIN-SUFFIX,hongkongpost.gov.hk
+DOMAIN,stdtime.gov.hk
 DOMAIN-SUFFIX,guruonline.hk
 DOMAIN-SUFFIX,hbogoasia.hk
 DOMAIN-SUFFIX,headlinejobs.hk
 DOMAIN-SUFFIX,healthreach.hk
 DOMAIN-SUFFIX,hkbu.hk
+DOMAIN,time.hko.hk
 DOMAIN-SUFFIX,hkong.hk
 DOMAIN-SUFFIX,hku.hk
 DOMAIN-SUFFIX,hkust.hk
@@ -31984,6 +31986,7 @@ DOMAIN-SUFFIX,barss1207.pro
 DOMAIN-SUFFIX,beget.pro
 DOMAIN-SUFFIX,binancezh.pro
 DOMAIN-SUFFIX,bsxm1213.pro
+DOMAIN-SUFFIX,buygpt.pro
 DOMAIN-SUFFIX,cutout.pro
 DOMAIN-SUFFIX,cylink.pro
 DOMAIN-SUFFIX,dcoin.pro

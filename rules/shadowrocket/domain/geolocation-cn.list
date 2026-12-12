@@ -1,12 +1,10 @@
 # topic: geolocation-cn
-# domain entries: 5578
+# domain entries: 5577
 # sources:
 #   resources/bett-rules/domain/geolocation-cn.list
 DOMAIN-SUFFIX,uoj.ac
 DOMAIN-SUFFIX,daogou.ai
 DOMAIN-SUFFIX,dui.ai
-DOMAIN-SUFFIX,qwen.ai
-DOMAIN-SUFFIX,qwenlm.ai
 DOMAIN-SUFFIX,shengyi.ai
 DOMAIN-SUFFIX,tidb.ai
 DOMAIN-SUFFIX,z.ai
@@ -3807,6 +3805,7 @@ DOMAIN-SUFFIX,qingjiansoft.com
 DOMAIN-SUFFIX,qinglue.com
 DOMAIN-SUFFIX,qingsongchou.com
 DOMAIN-SUFFIX,qingstor.com
+DOMAIN-SUFFIX,qingtingfm.com
 DOMAIN-SUFFIX,qiniu.com
 DOMAIN-SUFFIX,qiniucdn.com
 DOMAIN-SUFFIX,qiniudn.com
