@@ -5,7 +5,7 @@ import { RESOURCES_DIR } from "./lib/paths.ts";
 import { sources } from "./sources.ts";
 
 const CONCURRENCY = 8;
-const DELAY_MS = 500;
+const DELAY_MS = 1000;
 
 /** Fetches one source into a temp file and moves it over the old copy only on success. */
 async function download({ source, path }: PlannedDownload): Promise<void> {
