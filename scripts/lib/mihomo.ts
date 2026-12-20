@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { inflateRawSync } from "node:zlib";
 import { TOOLS_DIR } from "./paths.ts";
 
-export const MIHOMO_VERSION = "v1.19.34";
+export const MIHOMO_VERSION = "v1.19.35";
 
 const EXE = process.platform === "win32" ? ".exe" : "";
 export const MIHOMO_BIN = join(TOOLS_DIR, `mihomo${EXE}`);
