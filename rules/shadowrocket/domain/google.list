@@ -1,5 +1,5 @@
 # topic: google
-# domain entries: 848
+# domain entries: 851
 # sources:
 #   resources/bett-rules/domain/google.list
 DOMAIN-SUFFIX,google.ad
@@ -11,6 +11,7 @@ DOMAIN-SUFFIX,google.com.af
 DOMAIN-SUFFIX,google.com.ag
 DOMAIN-SUFFIX,api.ai
 DOMAIN-SUFFIX,google.com.ai
+DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,gemma.ai
 DOMAIN-SUFFIX,blogspot.al
 DOMAIN-SUFFIX,google.al
@@ -363,6 +364,7 @@ DOMAIN-SUFFIX,xn--gogl-0nd52e.com
 DOMAIN-SUFFIX,xn--gogl-1nd42e.com
 DOMAIN-SUFFIX,xn--ngstr-lra8j.com
 DOMAIN-SUFFIX,youtube.com
+DOMAIN-SUFFIX,youtube-3rd-party.com
 DOMAIN-SUFFIX,youtube-nocookie.com
 DOMAIN-SUFFIX,youtubeeducation.com
 DOMAIN-SUFFIX,youtubefanfest.com
@@ -534,6 +536,7 @@ DOMAIN-SUFFIX,youtube.jo
 DOMAIN-SUFFIX,blogspot.jp
 DOMAIN-SUFFIX,google.co.jp
 DOMAIN-SUFFIX,youtube.co.jp
+DOMAIN-SUFFIX,doubleclick.ne.jp
 DOMAIN-SUFFIX,youtube.jp
 DOMAIN-SUFFIX,blogspot.co.ke
 DOMAIN-SUFFIX,google.co.ke

@@ -1,5 +1,5 @@
 # topic: tiktok
-# ipcidr entries: 40
+# ipcidr entries: 42
 # sources:
 #   resources/bett-rules/ipcidr/tiktok.list
 IP-CIDR,71.18.0.0/17,no-resolve
@@ -33,8 +33,10 @@ IP-CIDR,139.177.253.0/24,no-resolve
 IP-CIDR,139.177.254.0/23,no-resolve
 IP-CIDR,147.160.176.0/20,no-resolve
 IP-CIDR,152.235.0.0/17,no-resolve
+IP-CIDR,180.240.234.0/23,no-resolve
 IP-CIDR,192.64.14.0/23,no-resolve
 IP-CIDR,199.103.24.0/23,no-resolve
+IP-CIDR,202.52.240.0/21,no-resolve
 IP-CIDR,2001:fb0:1050::/44,no-resolve
 IP-CIDR,2404:8d04:2640::/44,no-resolve
 IP-CIDR,2404:8d04:4640::/44,no-resolve
