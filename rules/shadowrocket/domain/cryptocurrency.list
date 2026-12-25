@@ -1,5 +1,5 @@
 # topic: cryptocurrency
-# domain entries: 247
+# domain entries: 248
 # sources:
 #   resources/bett-rules/domain/cryptocurrency.list
 DOMAIN-SUFFIX,okx.ac
@@ -44,6 +44,7 @@ DOMAIN-SUFFIX,bestchange.com
 DOMAIN-SUFFIX,binance.com
 DOMAIN-SUFFIX,binanceapi.com
 DOMAIN-SUFFIX,binancecnt.com
+DOMAIN-SUFFIX,binancefuture.com
 DOMAIN-SUFFIX,binancezh.com
 DOMAIN-SUFFIX,bingx.com
 DOMAIN-SUFFIX,bitfinex.com
