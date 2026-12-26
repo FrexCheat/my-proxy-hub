@@ -27,13 +27,19 @@ export const sources: Source[] = [
     vendor: "bett-rules",
     type: "domain",
     topic: "category-ads",
-    url: "https://cdn.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/category-ads.list",
+    url: "https://cdn.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/category-ads-all.list",
   },
   {
     vendor: "bett-rules",
     type: "domain",
     topic: "fakeip-filter",
     url: "https://cdn.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/fakeip-filter.list",
+  },
+  {
+    vendor: "bett-rules",
+    type: "domain",
+    topic: "connectivity-check",
+    url: "https://cdn.jsdelivr.net/gh/appshubcc/bett-rules@meta/geo/geosite/connectivity-check.list",
   },
 
   {

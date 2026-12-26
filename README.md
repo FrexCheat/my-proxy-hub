@@ -13,6 +13,7 @@
 | --- | --- | --- |
 | `private` | 私有地址 | DOMAIN、IPCIDR |
 | `fakeip-filter` | Fake-IP 过滤（Mihomo Only） | DOMAIN |
+| `connectivity-check` | 连通测试 | DOMAIN |
 | `category-ads` | 广告与追踪 | DOMAIN |
 | `bilibili` | 哔哩哔哩 | DOMAIN、IPCIDR |
 | `douyin` | 抖音 | DOMAIN |
