@@ -1,5 +1,5 @@
 # topic: cn
-# domain entries: 106014
+# domain entries: 106013
 # sources:
 #   resources/bett-rules/domain/cn.list
 #   resources/custom/domain/cn.list
@@ -58220,7 +58220,6 @@ DOMAIN-SUFFIX,nv2118.com
 DOMAIN-SUFFIX,nvans.com
 DOMAIN-SUFFIX,nvcong.com
 DOMAIN-SUFFIX,nvidia-china.com
-DOMAIN,international-gfe.download.nvidia.com
 DOMAIN-SUFFIX,nvgate16.nvidia.com
 DOMAIN-SUFFIX,nvkan.com
 DOMAIN-SUFFIX,nvsay.com

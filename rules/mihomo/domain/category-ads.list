@@ -7,6 +7,7 @@ api.carrottrack.app
 api-secure.carrottrack.app
 api.dashly.app
 api.dashlytrack.app
++.openxmarket.asia
 +.beizi.biz
 +.trafficfactory.biz
 +.html-load.cc
@@ -53,6 +54,7 @@ apilog-web.acfun.cn
 +.adxlog-adnet.vivo.com.cn
 +.ad.winrar.com.cn
 +.ad.cyapi.cn
++.datayi.cn
 +.hwpub-s01-drcn.cloud.dbankcloud.cn
 +.recommend-drcn.hms.dbankcloud.cn
 +.adx-drcn.op.dbankcloud.cn
@@ -67,6 +69,8 @@ apilog-web.acfun.cn
 +.adsense.google.cn
 +.adservice.google.cn
 +.googleadsserving.cn
++.growin.cn
++.growingio.cn
 +.pgdt.gtimg.cn
 +.ad.hpplay.cn
 +.adc.hpplay.cn
@@ -144,6 +148,7 @@ apilog-web.acfun.cn
 +.ads.zhinengxiyifang.cn
 +.2no.co
 +.jads.co
++.ogury.co
 +.adstudio-assets.scdn.co
 +.m1.ad.10010.com
 +.analytics.163.com
@@ -165,6 +170,7 @@ apilog-web.acfun.cn
 +.ad-scope.com
 +.adbkwai.com
 +.adcolony.com
++.adinplay.com
 +.adivery.com
 +.adkwai.com
 +.admob.com
@@ -185,6 +191,7 @@ apilog-web.acfun.cn
 +.adukwai.com
 +.advertisercommunity.com
 +.advertiserscommunity.com
++.advertserve.com
 +.adx.adwangmai.com
 +.sdk.mobads.adwangmai.com
 +.adwords.com
@@ -346,6 +353,7 @@ p9-ad-sign.byteimg.com
 +.open.convertkit.com
 +.cws-cctv.conviva.com
 +.copper6.com
++.cpmstar.com
 +.cretgate.com
 +.ctobsnssdk.com
 ads.dahlmessenger.com
@@ -403,6 +411,7 @@ rtlog5-applog-hl.fqnovel.com
 +.ad.partner.gifshow.com
 +.ulog-sdk.gifshow.com
 +.ulogjs.gifshow.com
++.giocdn.com
 +.tracker.gitee.com
 +.insights-collector.gog.com
 +.google-analytics.com
@@ -435,6 +444,7 @@ rtlog5-applog-hl.fqnovel.com
 +.googletraveladservices-cn.com
 +.googlevads-cn.com
 +.gozendata.com
++.growingio.com
 +.w1.gskwai.com
 +.beacons.gvt2.com
 +.gz-data.com
@@ -460,6 +470,7 @@ rtlog5-applog-hl.fqnovel.com
 +.ad-splash.hktvmall.com
 +.ad-splash-tracking.hktvmall.com
 +.hotjar.com
++.httpool.com
 +.ads.huantest.com
 +.click.hunantv.com
 +.da.hunantv.com
@@ -566,6 +577,8 @@ wlog.kuaishou.com
 +.mathtag.com
 +.mediav.com
 +.mediavine.com
++.mfadsrvr.com
++.mgid.com
 +.da.mgtv.com
 +.mobaliyun.res.mgtv.com
 +.ad.mi.com
@@ -608,8 +621,11 @@ alt-r.my.com
 +.adstore-index-1252524079.file.myqcloud.com
 +.metrics.mzstatic.com
 +.najva.com
++.ogury.com
 +.onetag-sys.com
 +.opecloud.com
++.openxadexchange.com
++.openxenterprise.com
 +.adx.ads.oppomobile.com
 +.bdapi.ads.oppomobile.com
 +.ck.ads.oppomobile.com
@@ -642,7 +658,7 @@ alt-r.my.com
 +.log.pinterest.com
 +.playwire.com
 +.postrelease.com
-+.ads.pubmatic.com
++.pubmatic.com
 +.pubnation.com
 +.webstat.qiumibao.com
 +.masdkv6.3g.qq.com
@@ -789,8 +805,13 @@ sentry.sberauto.com
 adeventtracker.spotify.com
 +.adstudio.spotify.com
 bloodhound.spotify.com
++.spotxchange.com
++.ssacdn.com
 +.sdownload.stargame.com
++.supersonic.com
++.supersonicads.com
 +.t-bestmind.com
++.taboola.com
 +.sanme2.taisantech.com
 +.ef-dongfeng.tanx.com
 +.ifs.tanx.com
@@ -867,6 +888,7 @@ bloodhound.spotify.com
 +.log.umsns.com
 +.log.umtrack.com
 +.undertone.com
++.unimhk.com
 +.analytics.cloud.unity3d.com
 +.cdp.cloud.unity3d.com
 +.perf.cloud.unity3d.com
@@ -1022,6 +1044,7 @@ adsapp.telega.info
 stats.dev.telega.info
 adsapp.stage.telega.info
 stats.telega.info
++.1rx.io
 +.adsadvisor.io
 +.analytics-data.io
 +.atom-data.io
@@ -1039,6 +1062,7 @@ api-ru.carrotquest.io
 +.adexp.liftoff.io
 +.click.liftoff.io
 +.impression-asia.liftoff.io
++.presage.io
 o207216.ingest.sentry.io
 o33249.ingest.sentry.io
 o4504926511693824.ingest.sentry.io
@@ -1049,6 +1073,7 @@ o33249.ingest.us.sentry.io
 +.tapsell.ir
 +.i-mobile.co.jp
 +.microad.co.jp
++.pubmatic.co.jp
 +.fout.jp
 +.gmossp-sp.jp
 +.impact-ad.jp
@@ -1078,6 +1103,7 @@ o33249.ingest.us.sentry.io
 +.ad-srv.net
 +.adbutter.net
 +.ads-pixiv.net
++.supersonicads-a.akamaihd.net
 +.appsflyer.com.akamaized.net
 +.click.ali213.net
 +.pbmp.ali213.net
@@ -1102,12 +1128,15 @@ r0.mradx.net
 +.msads.net
 +.myadx.net
 +.nelreports.net
++.ns1p.net
 +.openx.net
++.openxcdn.net
 +.sealaly.net
 +.sdk.ad.smaato.net
 sentry-ng.g.smailru.net
 srch-telemeter10.g.smailru.net
 +.ads.trafficjunky.net
++.upapi.net
 stacks.vk-portal.net
 stats.vk-portal.net
 +.sentry.d.xiaomi.net
@@ -1130,6 +1159,7 @@ ads-img.mozilla.org
 +.ppoi.org
 +.trustx.org
 +.webvisor.org
++.gio.ren
 metrics.21-school.ru
 +.adfox.ru
 +.admetrica.ru
@@ -1258,6 +1288,7 @@ tracing-http.megamarket.tech
 +.ads.viqeo.tv
 +.metrics.viqeo.tv
 sentry.viqeo.tv
++.7box.vip
 +.g2.ganjing.world
 ad-channel.diwodiwo.xyz
 ad-display.diwodiwo.xyz

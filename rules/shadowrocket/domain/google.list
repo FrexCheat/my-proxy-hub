@@ -1,5 +1,5 @@
 # topic: google
-# domain entries: 851
+# domain entries: 852
 # sources:
 #   resources/bett-rules/domain/google.list
 DOMAIN-SUFFIX,google.ad
@@ -392,6 +392,7 @@ DOMAIN-SUFFIX,google.de
 DOMAIN-SUFFIX,weltweitwachsen.de
 DOMAIN-SUFFIX,youtube.de
 DOMAIN-SUFFIX,zukunftswerkstatt.de
+DOMAIN-SUFFIX,ai.dev
 DOMAIN-SUFFIX,bdn.dev
 DOMAIN-SUFFIX,chromeos.dev
 DOMAIN-SUFFIX,dart.dev

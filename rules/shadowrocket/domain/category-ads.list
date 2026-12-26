@@ -1,5 +1,5 @@
 # topic: category-ads
-# domain entries: 1265
+# domain entries: 1296
 # sources:
 #   resources/bett-rules/domain/category-ads.list
 DOMAIN-SUFFIX,adsgram.ai
@@ -11,6 +11,7 @@ DOMAIN,api.carrottrack.app
 DOMAIN,api-secure.carrottrack.app
 DOMAIN,api.dashly.app
 DOMAIN,api.dashlytrack.app
+DOMAIN-SUFFIX,openxmarket.asia
 DOMAIN-SUFFIX,beizi.biz
 DOMAIN-SUFFIX,trafficfactory.biz
 DOMAIN-SUFFIX,html-load.cc
@@ -57,6 +58,7 @@ DOMAIN-SUFFIX,adsdk.vivo.com.cn
 DOMAIN-SUFFIX,adxlog-adnet.vivo.com.cn
 DOMAIN-SUFFIX,ad.winrar.com.cn
 DOMAIN-SUFFIX,ad.cyapi.cn
+DOMAIN-SUFFIX,datayi.cn
 DOMAIN-SUFFIX,hwpub-s01-drcn.cloud.dbankcloud.cn
 DOMAIN-SUFFIX,recommend-drcn.hms.dbankcloud.cn
 DOMAIN-SUFFIX,adx-drcn.op.dbankcloud.cn
@@ -71,6 +73,8 @@ DOMAIN-SUFFIX,ads.google.cn
 DOMAIN-SUFFIX,adsense.google.cn
 DOMAIN-SUFFIX,adservice.google.cn
 DOMAIN-SUFFIX,googleadsserving.cn
+DOMAIN-SUFFIX,growin.cn
+DOMAIN-SUFFIX,growingio.cn
 DOMAIN-SUFFIX,pgdt.gtimg.cn
 DOMAIN-SUFFIX,ad.hpplay.cn
 DOMAIN-SUFFIX,adc.hpplay.cn
@@ -148,6 +152,7 @@ DOMAIN-SUFFIX,zhangyuyidong.cn
 DOMAIN-SUFFIX,ads.zhinengxiyifang.cn
 DOMAIN-SUFFIX,2no.co
 DOMAIN-SUFFIX,jads.co
+DOMAIN-SUFFIX,ogury.co
 DOMAIN-SUFFIX,adstudio-assets.scdn.co
 DOMAIN-SUFFIX,m1.ad.10010.com
 DOMAIN-SUFFIX,analytics.163.com
@@ -169,6 +174,7 @@ DOMAIN-SUFFIX,aaxads.com
 DOMAIN-SUFFIX,ad-scope.com
 DOMAIN-SUFFIX,adbkwai.com
 DOMAIN-SUFFIX,adcolony.com
+DOMAIN-SUFFIX,adinplay.com
 DOMAIN-SUFFIX,adivery.com
 DOMAIN-SUFFIX,adkwai.com
 DOMAIN-SUFFIX,admob.com
@@ -189,6 +195,7 @@ DOMAIN-SUFFIX,adtrue.com
 DOMAIN-SUFFIX,adukwai.com
 DOMAIN-SUFFIX,advertisercommunity.com
 DOMAIN-SUFFIX,advertiserscommunity.com
+DOMAIN-SUFFIX,advertserve.com
 DOMAIN-SUFFIX,adx.adwangmai.com
 DOMAIN-SUFFIX,sdk.mobads.adwangmai.com
 DOMAIN-SUFFIX,adwords.com
@@ -350,6 +357,7 @@ DOMAIN-SUFFIX,contentabc.com
 DOMAIN-SUFFIX,open.convertkit.com
 DOMAIN-SUFFIX,cws-cctv.conviva.com
 DOMAIN-SUFFIX,copper6.com
+DOMAIN-SUFFIX,cpmstar.com
 DOMAIN-SUFFIX,cretgate.com
 DOMAIN-SUFFIX,ctobsnssdk.com
 DOMAIN,ads.dahlmessenger.com
@@ -407,6 +415,7 @@ DOMAIN-SUFFIX,log-sdk.gifshow.com
 DOMAIN-SUFFIX,ad.partner.gifshow.com
 DOMAIN-SUFFIX,ulog-sdk.gifshow.com
 DOMAIN-SUFFIX,ulogjs.gifshow.com
+DOMAIN-SUFFIX,giocdn.com
 DOMAIN-SUFFIX,tracker.gitee.com
 DOMAIN-SUFFIX,insights-collector.gog.com
 DOMAIN-SUFFIX,google-analytics.com
@@ -439,6 +448,7 @@ DOMAIN-SUFFIX,googletraveladservices.com
 DOMAIN-SUFFIX,googletraveladservices-cn.com
 DOMAIN-SUFFIX,googlevads-cn.com
 DOMAIN-SUFFIX,gozendata.com
+DOMAIN-SUFFIX,growingio.com
 DOMAIN-SUFFIX,w1.gskwai.com
 DOMAIN-SUFFIX,beacons.gvt2.com
 DOMAIN-SUFFIX,gz-data.com
@@ -464,6 +474,7 @@ DOMAIN-SUFFIX,ylog.hiido.com
 DOMAIN-SUFFIX,ad-splash.hktvmall.com
 DOMAIN-SUFFIX,ad-splash-tracking.hktvmall.com
 DOMAIN-SUFFIX,hotjar.com
+DOMAIN-SUFFIX,httpool.com
 DOMAIN-SUFFIX,ads.huantest.com
 DOMAIN-SUFFIX,click.hunantv.com
 DOMAIN-SUFFIX,da.hunantv.com
@@ -570,6 +581,8 @@ DOMAIN-SUFFIX,luckyorange.com
 DOMAIN-SUFFIX,mathtag.com
 DOMAIN-SUFFIX,mediav.com
 DOMAIN-SUFFIX,mediavine.com
+DOMAIN-SUFFIX,mfadsrvr.com
+DOMAIN-SUFFIX,mgid.com
 DOMAIN-SUFFIX,da.mgtv.com
 DOMAIN-SUFFIX,mobaliyun.res.mgtv.com
 DOMAIN-SUFFIX,ad.mi.com
@@ -612,8 +625,11 @@ DOMAIN-SUFFIX,adstore-1252524079.file.myqcloud.com
 DOMAIN-SUFFIX,adstore-index-1252524079.file.myqcloud.com
 DOMAIN-SUFFIX,metrics.mzstatic.com
 DOMAIN-SUFFIX,najva.com
+DOMAIN-SUFFIX,ogury.com
 DOMAIN-SUFFIX,onetag-sys.com
 DOMAIN-SUFFIX,opecloud.com
+DOMAIN-SUFFIX,openxadexchange.com
+DOMAIN-SUFFIX,openxenterprise.com
 DOMAIN-SUFFIX,adx.ads.oppomobile.com
 DOMAIN-SUFFIX,bdapi.ads.oppomobile.com
 DOMAIN-SUFFIX,ck.ads.oppomobile.com
@@ -646,7 +662,7 @@ DOMAIN-SUFFIX,analytics.pinterest.com
 DOMAIN-SUFFIX,log.pinterest.com
 DOMAIN-SUFFIX,playwire.com
 DOMAIN-SUFFIX,postrelease.com
-DOMAIN-SUFFIX,ads.pubmatic.com
+DOMAIN-SUFFIX,pubmatic.com
 DOMAIN-SUFFIX,pubnation.com
 DOMAIN-SUFFIX,webstat.qiumibao.com
 DOMAIN-SUFFIX,masdkv6.3g.qq.com
@@ -793,8 +809,13 @@ DOMAIN-SUFFIX,sonobi.com
 DOMAIN,adeventtracker.spotify.com
 DOMAIN-SUFFIX,adstudio.spotify.com
 DOMAIN,bloodhound.spotify.com
+DOMAIN-SUFFIX,spotxchange.com
+DOMAIN-SUFFIX,ssacdn.com
 DOMAIN-SUFFIX,sdownload.stargame.com
+DOMAIN-SUFFIX,supersonic.com
+DOMAIN-SUFFIX,supersonicads.com
 DOMAIN-SUFFIX,t-bestmind.com
+DOMAIN-SUFFIX,taboola.com
 DOMAIN-SUFFIX,sanme2.taisantech.com
 DOMAIN-SUFFIX,ef-dongfeng.tanx.com
 DOMAIN-SUFFIX,ifs.tanx.com
@@ -871,6 +892,7 @@ DOMAIN-SUFFIX,c.umsns.com
 DOMAIN-SUFFIX,log.umsns.com
 DOMAIN-SUFFIX,log.umtrack.com
 DOMAIN-SUFFIX,undertone.com
+DOMAIN-SUFFIX,unimhk.com
 DOMAIN-SUFFIX,analytics.cloud.unity3d.com
 DOMAIN-SUFFIX,cdp.cloud.unity3d.com
 DOMAIN-SUFFIX,perf.cloud.unity3d.com
@@ -1026,6 +1048,7 @@ DOMAIN,adsapp.telega.info
 DOMAIN,stats.dev.telega.info
 DOMAIN,adsapp.stage.telega.info
 DOMAIN,stats.telega.info
+DOMAIN-SUFFIX,1rx.io
 DOMAIN-SUFFIX,adsadvisor.io
 DOMAIN-SUFFIX,analytics-data.io
 DOMAIN-SUFFIX,atom-data.io
@@ -1043,6 +1066,7 @@ DOMAIN-SUFFIX,cdn.liftoff-creatives.io
 DOMAIN-SUFFIX,adexp.liftoff.io
 DOMAIN-SUFFIX,click.liftoff.io
 DOMAIN-SUFFIX,impression-asia.liftoff.io
+DOMAIN-SUFFIX,presage.io
 DOMAIN,o207216.ingest.sentry.io
 DOMAIN,o33249.ingest.sentry.io
 DOMAIN,o4504926511693824.ingest.sentry.io
@@ -1053,6 +1077,7 @@ DOMAIN-SUFFIX,adivery.ir
 DOMAIN-SUFFIX,tapsell.ir
 DOMAIN-SUFFIX,i-mobile.co.jp
 DOMAIN-SUFFIX,microad.co.jp
+DOMAIN-SUFFIX,pubmatic.co.jp
 DOMAIN-SUFFIX,fout.jp
 DOMAIN-SUFFIX,gmossp-sp.jp
 DOMAIN-SUFFIX,impact-ad.jp
@@ -1082,6 +1107,7 @@ DOMAIN-SUFFIX,ad-delivery.net
 DOMAIN-SUFFIX,ad-srv.net
 DOMAIN-SUFFIX,adbutter.net
 DOMAIN-SUFFIX,ads-pixiv.net
+DOMAIN-SUFFIX,supersonicads-a.akamaihd.net
 DOMAIN-SUFFIX,appsflyer.com.akamaized.net
 DOMAIN-SUFFIX,click.ali213.net
 DOMAIN-SUFFIX,pbmp.ali213.net
@@ -1106,12 +1132,15 @@ DOMAIN,r0.mradx.net
 DOMAIN-SUFFIX,msads.net
 DOMAIN-SUFFIX,myadx.net
 DOMAIN-SUFFIX,nelreports.net
+DOMAIN-SUFFIX,ns1p.net
 DOMAIN-SUFFIX,openx.net
+DOMAIN-SUFFIX,openxcdn.net
 DOMAIN-SUFFIX,sealaly.net
 DOMAIN-SUFFIX,sdk.ad.smaato.net
 DOMAIN,sentry-ng.g.smailru.net
 DOMAIN,srch-telemeter10.g.smailru.net
 DOMAIN-SUFFIX,ads.trafficjunky.net
+DOMAIN-SUFFIX,upapi.net
 DOMAIN,stacks.vk-portal.net
 DOMAIN,stats.vk-portal.net
 DOMAIN-SUFFIX,sentry.d.xiaomi.net
@@ -1134,6 +1163,7 @@ DOMAIN,ads-img.mozilla.org
 DOMAIN-SUFFIX,ppoi.org
 DOMAIN-SUFFIX,trustx.org
 DOMAIN-SUFFIX,webvisor.org
+DOMAIN-SUFFIX,gio.ren
 DOMAIN,metrics.21-school.ru
 DOMAIN-SUFFIX,adfox.ru
 DOMAIN-SUFFIX,admetrica.ru
@@ -1262,6 +1292,7 @@ DOMAIN-SUFFIX,edge.ads.twitch.tv
 DOMAIN-SUFFIX,ads.viqeo.tv
 DOMAIN-SUFFIX,metrics.viqeo.tv
 DOMAIN,sentry.viqeo.tv
+DOMAIN-SUFFIX,7box.vip
 DOMAIN-SUFFIX,g2.ganjing.world
 DOMAIN,ad-channel.diwodiwo.xyz
 DOMAIN,ad-display.diwodiwo.xyz

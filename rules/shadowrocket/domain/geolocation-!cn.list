@@ -1,5 +1,5 @@
 # topic: geolocation-!cn
-# domain entries: 35155
+# domain entries: 35160
 # sources:
 #   resources/bett-rules/domain/geolocation-!cn.list
 DOMAIN-SUFFIX,aaa
@@ -8261,6 +8261,7 @@ DOMAIN-SUFFIX,binads.com
 DOMAIN-SUFFIX,binance.com
 DOMAIN-SUFFIX,binanceapi.com
 DOMAIN-SUFFIX,binancecnt.com
+DOMAIN-SUFFIX,binancefuture.com
 DOMAIN-SUFFIX,binancezh.com
 DOMAIN-SUFFIX,bing.com
 DOMAIN-SUFFIX,bing123.com
@@ -20035,6 +20036,7 @@ DOMAIN-SUFFIX,redditmedia.com
 DOMAIN-SUFFIX,redditspace.com
 DOMAIN-SUFFIX,redditstatic.com
 DOMAIN-SUFFIX,redditstatus.com
+DOMAIN-SUFFIX,reddituploads.com
 DOMAIN-SUFFIX,redfaptube.com
 DOMAIN-SUFFIX,redfin.com
 DOMAIN-SUFFIX,redgifs.com
@@ -22993,6 +22995,7 @@ DOMAIN-SUFFIX,venusvpn.com
 DOMAIN-SUFFIX,veoh.com
 DOMAIN-SUFFIX,veporn.com
 DOMAIN-SUFFIX,vercel.com
+DOMAIN-SUFFIX,vercel-analytics.com
 DOMAIN-SUFFIX,vercel-dns.com
 DOMAIN-SUFFIX,vercel-insights.com
 DOMAIN-SUFFIX,vercel-status.com
@@ -26723,6 +26726,7 @@ DOMAIN-SUFFIX,www.sinodan.link
 DOMAIN-SUFFIX,spotify.link
 DOMAIN-SUFFIX,teensnow.link
 DOMAIN-SUFFIX,tryst.link
+DOMAIN-SUFFIX,vercel.link
 DOMAIN-SUFFIX,viet69.link
 DOMAIN-SUFFIX,vk.link
 DOMAIN-SUFFIX,vnet.link
@@ -29961,6 +29965,7 @@ DOMAIN-SUFFIX,dasaob.online
 DOMAIN-SUFFIX,dbo-dengi.online
 DOMAIN-SUFFIX,dcba333.online
 DOMAIN-SUFFIX,delets.online
+DOMAIN-SUFFIX,delta-dubbing.online
 DOMAIN-SUFFIX,dert.online
 DOMAIN-SUFFIX,diy101.online
 DOMAIN-SUFFIX,dukascopy.online

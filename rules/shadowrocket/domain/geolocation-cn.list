@@ -1,5 +1,5 @@
 # topic: geolocation-cn
-# domain entries: 8124
+# domain entries: 8126
 # sources:
 #   resources/bett-rules/domain/geolocation-cn.list
 DOMAIN-SUFFIX,uoj.ac
@@ -3859,6 +3859,7 @@ DOMAIN-SUFFIX,gdpass.com
 DOMAIN-SUFFIX,gdrc.com
 DOMAIN-SUFFIX,geely.com
 DOMAIN-SUFFIX,geetest.com
+DOMAIN-SUFFIX,geevisit.com
 DOMAIN-SUFFIX,gei6.com
 DOMAIN-SUFFIX,geilicdn.com
 DOMAIN-SUFFIX,gelonghui.com
@@ -3924,6 +3925,7 @@ DOMAIN-SUFFIX,growingio.com
 DOMAIN-SUFFIX,grzq.com
 DOMAIN-SUFFIX,gsadds.com
 DOMAIN-SUFFIX,gseen.com
+DOMAIN-SUFFIX,gsensebot.com
 DOMAIN-SUFFIX,gslbdns.com
 DOMAIN-SUFFIX,gszq.com
 DOMAIN-SUFFIX,gtarsc.com

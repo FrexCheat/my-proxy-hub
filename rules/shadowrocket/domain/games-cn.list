@@ -34,7 +34,7 @@ DOMAIN,xz.pphimalayanrt.com
 DOMAIN,gog.qtlglb.com
 DOMAIN-SUFFIX,client-update.queniuqe.com
 DOMAIN-SUFFIX,steamchina.com
-DOMAIN,alibaba.cdn.steampipe.steamcontent.com
+DOMAIN-SUFFIX,steamcontent.com
 DOMAIN-SUFFIX,steamusercontent.com
 DOMAIN-SUFFIX,wmsjsteam.com
 DOMAIN-SUFFIX,st.dl.bscstorage.net
