@@ -1,5 +1,5 @@
 # topic: twitter
-# domain entries: 28
+# domain entries: 29
 # sources:
 #   resources/bett-rules/domain/twitter/twitter.list
 #   resources/bett-rules/domain/twitter/x.list
@@ -24,6 +24,7 @@ DOMAIN-SUFFIX,twitteroauth.com
 DOMAIN-SUFFIX,twttr.com
 DOMAIN-SUFFIX,twvid.com
 DOMAIN-SUFFIX,x.com
+DOMAIN,o30969.ingest.us.sentry.io
 DOMAIN-SUFFIX,twitter.jp
 DOMAIN-SUFFIX,twitter.map.fastly.net
 DOMAIN-SUFFIX,twtrdns.net

@@ -1,5 +1,5 @@
 # topic: geolocation-cn
-# domain entries: 8126
+# domain entries: 8127
 # sources:
 #   resources/bett-rules/domain/geolocation-cn.list
 DOMAIN-SUFFIX,uoj.ac
@@ -7203,6 +7203,7 @@ DOMAIN-SUFFIX,meta.law
 DOMAIN-SUFFIX,126.link
 DOMAIN-SUFFIX,a-map.link
 DOMAIN-SUFFIX,agconnect.link
+DOMAIN-SUFFIX,doubao.link
 DOMAIN-SUFFIX,duoduo.link
 DOMAIN-SUFFIX,haowu.link
 DOMAIN-SUFFIX,icc.link

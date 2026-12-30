@@ -1,5 +1,5 @@
 # topic: geolocation-!cn
-# domain entries: 35173
+# domain entries: 35179
 # sources:
 #   resources/bett-rules/domain/geolocation-!cn.list
 DOMAIN-SUFFIX,aaa
@@ -21407,6 +21407,7 @@ DOMAIN-SUFFIX,steelbrick.com
 DOMAIN-SUFFIX,steemit.com
 DOMAIN-SUFFIX,steezylist.com
 DOMAIN-SUFFIX,steganos.com
+DOMAIN-SUFFIX,stel.com
 DOMAIN-SUFFIX,stepchina.com
 DOMAIN-SUFFIX,stepfamilyporn.com
 DOMAIN-SUFFIX,stephaniered.com
@@ -25061,6 +25062,7 @@ DOMAIN-SUFFIX,youtrannytube.com
 DOMAIN-SUFFIX,youtube.com
 DOMAIN-SUFFIX,youtube-3rd-party.com
 DOMAIN-SUFFIX,youtube-nocookie.com
+DOMAIN-SUFFIX,youtubebrandcast.com
 DOMAIN-SUFFIX,youtubecisco.com
 DOMAIN-SUFFIX,youtubeeducation.com
 DOMAIN-SUFFIX,youtubefanfest.com
@@ -25068,6 +25070,8 @@ DOMAIN-SUFFIX,youtubegaming.com
 DOMAIN-SUFFIX,youtubego.com
 DOMAIN-SUFFIX,youtubekids.com
 DOMAIN-SUFFIX,youtubemobilesupport.com
+DOMAIN-SUFFIX,youtubemusic.com
+DOMAIN-SUFFIX,youtubetv.com
 DOMAIN-SUFFIX,youtubewebproxy.com
 DOMAIN-SUFFIX,youversion.com
 DOMAIN-SUFFIX,youversionapi.com
@@ -27040,6 +27044,7 @@ DOMAIN-SUFFIX,clxf.me
 DOMAIN-SUFFIX,cn02.me
 DOMAIN-SUFFIX,cnt01.me
 DOMAIN-SUFFIX,mini.co.me
+DOMAIN-SUFFIX,youtube.co.me
 DOMAIN-SUFFIX,cokecloud.me
 DOMAIN-SUFFIX,cokemv.me
 DOMAIN-SUFFIX,comic-mega.me
@@ -32120,6 +32125,7 @@ DOMAIN-SUFFIX,thefappening.pro
 DOMAIN-SUFFIX,toomadporn.pro
 DOMAIN-SUFFIX,tubev.pro
 DOMAIN-SUFFIX,usocial.pro
+DOMAIN-SUFFIX,v2ex.pro
 DOMAIN-SUFFIX,vaginapics.pro
 DOMAIN-SUFFIX,verisign.pro
 DOMAIN-SUFFIX,wandou.pro

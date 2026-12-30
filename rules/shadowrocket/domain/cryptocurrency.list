@@ -1,5 +1,5 @@
 # topic: cryptocurrency
-# domain entries: 248
+# domain entries: 249
 # sources:
 #   resources/bett-rules/domain/cryptocurrency.list
 DOMAIN-SUFFIX,okx.ac
@@ -225,6 +225,7 @@ DOMAIN-SUFFIX,drpc.org
 DOMAIN-SUFFIX,ethereum.org
 DOMAIN-SUFFIX,gatedata.org
 DOMAIN-SUFFIX,litecoin.org
+DOMAIN-SUFFIX,nano.org
 DOMAIN-SUFFIX,uniswap.org
 DOMAIN-SUFFIX,walletconnect.org
 DOMAIN-SUFFIX,web3modal.org

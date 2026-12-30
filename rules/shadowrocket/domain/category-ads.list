@@ -1,5 +1,5 @@
 # topic: category-ads
-# domain entries: 1296
+# domain entries: 1297
 # sources:
 #   resources/bett-rules/domain/category-ads.list
 DOMAIN-SUFFIX,adsgram.ai
@@ -1072,6 +1072,7 @@ DOMAIN,o33249.ingest.sentry.io
 DOMAIN,o4504926511693824.ingest.sentry.io
 DOMAIN,disney.my.sentry.io
 DOMAIN,o207216.ingest.us.sentry.io
+DOMAIN,o30969.ingest.us.sentry.io
 DOMAIN,o33249.ingest.us.sentry.io
 DOMAIN-SUFFIX,adivery.ir
 DOMAIN-SUFFIX,tapsell.ir

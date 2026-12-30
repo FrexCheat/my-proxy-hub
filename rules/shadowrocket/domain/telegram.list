@@ -1,10 +1,11 @@
 # topic: telegram
-# domain entries: 21
+# domain entries: 22
 # sources:
 #   resources/bett-rules/domain/telegram.list
 DOMAIN-SUFFIX,comments.app
 DOMAIN-SUFFIX,contest.com
 DOMAIN-SUFFIX,fragment.com
+DOMAIN-SUFFIX,stel.com
 DOMAIN-SUFFIX,tdesktop.com
 DOMAIN-SUFFIX,toncenter.com
 DOMAIN-SUFFIX,tg.dev
