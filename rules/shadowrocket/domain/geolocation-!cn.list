@@ -1,5 +1,5 @@
 # topic: geolocation-!cn
-# domain entries: 35179
+# domain entries: 35183
 # sources:
 #   resources/bett-rules/domain/geolocation-!cn.list
 DOMAIN-SUFFIX,aaa
@@ -25543,6 +25543,7 @@ DOMAIN-SUFFIX,av22.cool
 DOMAIN-SUFFIX,ero-labs.cool
 DOMAIN-SUFFIX,hg.cool
 DOMAIN-SUFFIX,sp.cool
+DOMAIN-SUFFIX,utopia.cool
 DOMAIN-SUFFIX,v2ray.cool
 DOMAIN-SUFFIX,yhy.cool
 DOMAIN-SUFFIX,corsica
@@ -28601,6 +28602,7 @@ DOMAIN-SUFFIX,instagram-press.net
 DOMAIN-SUFFIX,instagramhashtags.net
 DOMAIN-SUFFIX,instagramtakipcisatinal.net
 DOMAIN-SUFFIX,instaplayer.net
+DOMAIN-SUFFIX,int-azure-api.net
 DOMAIN-SUFFIX,intel-research.net
 DOMAIN-SUFFIX,intel-university-collaboration.net
 DOMAIN-SUFFIX,intelatom.net
@@ -29654,6 +29656,7 @@ DOMAIN-SUFFIX,willw.net
 DOMAIN-SUFFIX,windmillvpn.net
 DOMAIN-SUFFIX,windows.net
 DOMAIN-SUFFIX,windows-int.net
+DOMAIN-SUFFIX,windows-ppe.net
 DOMAIN-SUFFIX,windowscommunity.net
 DOMAIN-SUFFIX,winhec.net
 DOMAIN-SUFFIX,wiresock.net
@@ -31207,6 +31210,7 @@ DOMAIN-SUFFIX,nalandabodhi.org
 DOMAIN-SUFFIX,nalandawest.org
 DOMAIN-SUFFIX,namgyal.org
 DOMAIN-SUFFIX,namgyalmonastery.org
+DOMAIN-SUFFIX,nano.org
 DOMAIN-SUFFIX,nanopool.org
 DOMAIN-SUFFIX,nationalawakening.org
 DOMAIN-SUFFIX,nationalinterest.org

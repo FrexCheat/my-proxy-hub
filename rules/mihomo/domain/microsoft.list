@@ -450,6 +450,7 @@ aurora-customization-usw2.lithium.com
 +.applicationinsights.io
 +.atom.io
 +.azurecontainer.io
++.azurecr.io
 +.gh.io
 +.ghcr.io
 +.git.io
@@ -533,6 +534,7 @@ statics-marketingsites-wcus-ms-com.akamaized.net
 +.forzamotorsport.net
 rink.hockeyapp.net
 +.hotmail.net
++.int-azure-api.net
 +.l-msedge.net
 +.live.net
 +.management-azure-devices.net
@@ -588,6 +590,7 @@ rink.hockeyapp.net
 +.what-fan.net
 +.windows.net
 +.windows-int.net
++.windows-ppe.net
 +.windowscommunity.net
 +.winhec.net
 +.repo.new

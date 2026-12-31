@@ -1,5 +1,5 @@
 # topic: geolocation-cn
-# domain entries: 8127
+# domain entries: 8155
 # sources:
 #   resources/bett-rules/domain/geolocation-cn.list
 DOMAIN-SUFFIX,uoj.ac
@@ -170,6 +170,7 @@ DOMAIN-SUFFIX,acimg.cn
 DOMAIN-SUFFIX,agoraio.cn
 DOMAIN-SUFFIX,ahwang.cn
 DOMAIN-SUFFIX,aichongzoo.cn
+DOMAIN-SUFFIX,aipage.cn
 DOMAIN-SUFFIX,aiqicha.cn
 DOMAIN-SUFFIX,airchina.cn
 DOMAIN-SUFFIX,airchinalimited.cn
@@ -181,6 +182,7 @@ DOMAIN-SUFFIX,alimama.cn
 DOMAIN-SUFFIX,alios.cn
 DOMAIN-SUFFIX,alipay.cn
 DOMAIN-SUFFIX,allflow.cn
+DOMAIN-SUFFIX,allsaintsapp.cn
 DOMAIN-SUFFIX,alyms.cn
 DOMAIN-SUFFIX,alysm.cn
 DOMAIN-SUFFIX,amazonaws.cn
@@ -203,6 +205,8 @@ DOMAIN-SUFFIX,arcaea.cn
 DOMAIN-SUFFIX,ark-doc-resources.cn
 DOMAIN-SUFFIX,arrow.cn
 DOMAIN-SUFFIX,asmlink.cn
+DOMAIN-SUFFIX,asofme.cn
+DOMAIN-SUFFIX,asofone.cn
 DOMAIN-SUFFIX,aurorapush.cn
 DOMAIN-SUFFIX,autoimg.cn
 DOMAIN-SUFFIX,auxshop.cn
@@ -1308,6 +1312,7 @@ DOMAIN-SUFFIX,mifile.cn
 DOMAIN-SUFFIX,migu.cn
 DOMAIN-SUFFIX,mil.cn
 DOMAIN-SUFFIX,mindspore.cn
+DOMAIN-SUFFIX,minimax.cn
 DOMAIN-SUFFIX,mioffice.cn
 DOMAIN-SUFFIX,mirrorcast.cn
 DOMAIN-SUFFIX,mle5p.cn
@@ -1316,6 +1321,7 @@ DOMAIN-SUFFIX,mnw.cn
 DOMAIN-SUFFIX,modelarts-infer.cn
 DOMAIN-SUFFIX,modelarts-maas.cn
 DOMAIN-SUFFIX,modelers.cn
+DOMAIN-SUFFIX,modelscope.cn
 DOMAIN-SUFFIX,modernjs.cn
 DOMAIN-SUFFIX,moer.cn
 DOMAIN-SUFFIX,mooc.cn
@@ -1561,6 +1567,7 @@ DOMAIN-SUFFIX,shopoppo.cn
 DOMAIN-SUFFIX,shuiyaohuo.cn
 DOMAIN-SUFFIX,shuntu.cn
 DOMAIN-SUFFIX,si12333.cn
+DOMAIN-SUFFIX,siliconflow.cn
 DOMAIN-SUFFIX,sina.cn
 DOMAIN-SUFFIX,sinaimg.cn
 DOMAIN-SUFFIX,sinajs.cn
@@ -2381,8 +2388,10 @@ DOMAIN-SUFFIX,cn-chengdu.aliyuncs.com
 DOMAIN-SUFFIX,cn-guangzhou.aliyuncs.com
 DOMAIN-SUFFIX,cn-hangzhou.aliyuncs.com
 DOMAIN-SUFFIX,cn-shanghai.aliyuncs.com
+DOMAIN-SUFFIX,dashscope.aliyuncs.com
 DOMAIN-SUFFIX,hotfix-api.aliyuncs.com
 DOMAIN-SUFFIX,log-global.aliyuncs.com
+DOMAIN-SUFFIX,cn-beijing.maas.aliyuncs.com
 DOMAIN-SUFFIX,oss-cn-beijing.aliyuncs.com
 DOMAIN-SUFFIX,oss-cn-chengdu.aliyuncs.com
 DOMAIN-SUFFIX,oss-cn-guangzhou.aliyuncs.com
@@ -2408,6 +2417,8 @@ DOMAIN-SUFFIX,allawnofs.com
 DOMAIN-SUFFIX,allawntech.com
 DOMAIN-SUFFIX,allhistory.com
 DOMAIN-SUFFIX,alloyteam.com
+DOMAIN-SUFFIX,allsaintsm.com
+DOMAIN-SUFFIX,allsaintsmusic.com
 DOMAIN-SUFFIX,allwinnertech.com
 DOMAIN-SUFFIX,allyes.com
 DOMAIN-SUFFIX,alookweb.com
@@ -2474,6 +2485,8 @@ DOMAIN-SUFFIX,askdiandian.com
 DOMAIN-SUFFIX,asklib.com
 DOMAIN-SUFFIX,asklink.com
 DOMAIN-SUFFIX,asktug.com
+DOMAIN-SUFFIX,asofme.com
+DOMAIN-SUFFIX,asofone.com
 DOMAIN-SUFFIX,astral-vector.com
 DOMAIN-SUFFIX,atianqi.com
 DOMAIN-SUFFIX,atomgit.com
@@ -2516,6 +2529,7 @@ DOMAIN-SUFFIX,baidufree.com
 DOMAIN-SUFFIX,baidupan.com
 DOMAIN-SUFFIX,baidupcs.com
 DOMAIN-SUFFIX,baidustatic.com
+DOMAIN-SUFFIX,baiduyijian.com
 DOMAIN-SUFFIX,baiduyuncdn.com
 DOMAIN-SUFFIX,baifae.com
 DOMAIN-SUFFIX,baifendian.com
@@ -2556,6 +2570,7 @@ DOMAIN-SUFFIX,bbbcdns.com
 DOMAIN-SUFFIX,bblmw.com
 DOMAIN-SUFFIX,bce-cdn.com
 DOMAIN-SUFFIX,bcebos.com
+DOMAIN-SUFFIX,bcehost.com
 DOMAIN-SUFFIX,bcelive.com
 DOMAIN-SUFFIX,bcfmglobal.com
 DOMAIN-SUFFIX,bcvbw.com
@@ -2846,6 +2861,7 @@ DOMAIN-SUFFIX,cctv4g.com
 DOMAIN-SUFFIX,cctvpic.com
 DOMAIN-SUFFIX,cczq.com
 DOMAIN-SUFFIX,cd120.com
+DOMAIN-SUFFIX,cddyjy.com
 DOMAIN-SUFFIX,cdkeynogap.com
 DOMAIN-SUFFIX,cdnbuild.com
 DOMAIN-SUFFIX,cdndm5.com
@@ -2937,6 +2953,7 @@ DOMAIN-SUFFIX,cfund108.com
 DOMAIN-SUFFIX,cfzq.com
 DOMAIN-SUFFIX,cg3da.com
 DOMAIN-SUFFIX,cgames.com
+DOMAIN-SUFFIX,cgsan.com
 DOMAIN-SUFFIX,cgws.com
 DOMAIN-SUFFIX,cgyouxi.com
 DOMAIN-SUFFIX,ch.com
@@ -3276,6 +3293,7 @@ DOMAIN-SUFFIX,cyagen.com
 DOMAIN-SUFFIX,cybtc.com
 DOMAIN-SUFFIX,cyctapp.com
 DOMAIN-SUFFIX,cyol.com
+DOMAIN-SUFFIX,cysuo.com
 DOMAIN-SUFFIX,cyts.com
 DOMAIN-SUFFIX,cztv.com
 DOMAIN-SUFFIX,cztvcdn.com
@@ -4639,6 +4657,7 @@ DOMAIN-SUFFIX,kcbebank.com
 DOMAIN-SUFFIX,kcdnvip.com
 DOMAIN-SUFFIX,kcttpa.com
 DOMAIN-SUFFIX,kd100.com
+DOMAIN-SUFFIX,kdgalaxy.com
 DOMAIN-SUFFIX,kdslife.com
 DOMAIN-SUFFIX,ke.com
 DOMAIN-SUFFIX,keboyunxiao.com
@@ -5490,6 +5509,7 @@ DOMAIN-SUFFIX,qiantucdn.com
 DOMAIN-SUFFIX,qianuni.com
 DOMAIN-SUFFIX,qianwen.com
 DOMAIN-SUFFIX,qianwenai.com
+DOMAIN-SUFFIX,qianwenaiapi.com
 DOMAIN-SUFFIX,qianxin.com
 DOMAIN-SUFFIX,qianxincdn.com
 DOMAIN-SUFFIX,qianxuecloud.com
@@ -6004,6 +6024,7 @@ DOMAIN-SUFFIX,tencentcloud-aiot.com
 DOMAIN-SUFFIX,tencentcloudapi.com
 DOMAIN-SUFFIX,tencentcloudclub.com
 DOMAIN-SUFFIX,tencentcloudcr.com
+DOMAIN-SUFFIX,tencentcloudmaas.com
 DOMAIN-SUFFIX,tencentcloudmarket.com
 DOMAIN-SUFFIX,tencentcloudns.com
 DOMAIN-SUFFIX,tencentcloudsec.com
@@ -6019,6 +6040,7 @@ DOMAIN-SUFFIX,tencenteiam.com
 DOMAIN-SUFFIX,tencentelasticsearch.com
 DOMAIN-SUFFIX,tencentid.com
 DOMAIN-SUFFIX,tencentidentity.com
+DOMAIN-SUFFIX,tencentmaas.com
 DOMAIN-SUFFIX,tencentmeeting.com
 DOMAIN-SUFFIX,tencentmiying.com
 DOMAIN-SUFFIX,tencentmusic.com
@@ -6811,6 +6833,7 @@ DOMAIN-SUFFIX,yingyonghui.com
 DOMAIN-SUFFIX,yinxiang.com
 DOMAIN-SUFFIX,yinyuetai.com
 DOMAIN-SUFFIX,yinzhaowang.com
+DOMAIN-SUFFIX,yiqiaigc.com
 DOMAIN-SUFFIX,yiqianbao.com
 DOMAIN-SUFFIX,yiqifa.com
 DOMAIN-SUFFIX,yisou.com
@@ -7134,6 +7157,7 @@ DOMAIN-SUFFIX,chaz.fun
 DOMAIN-SUFFIX,dbbuilding.fun
 DOMAIN-SUFFIX,sast.fun
 DOMAIN-SUFFIX,fffff.games
+DOMAIN-SUFFIX,allsaints.group
 DOMAIN-SUFFIX,ulife.group
 DOMAIN-SUFFIX,mchost.guru
 DOMAIN-SUFFIX,tcwqqdy.guru
@@ -7962,6 +7986,7 @@ DOMAIN-SUFFIX,shouji
 DOMAIN-SUFFIX,mcdemo.show
 DOMAIN-SUFFIX,wss.show
 DOMAIN-SUFFIX,sina
+DOMAIN-SUFFIX,allsaints.site
 DOMAIN-SUFFIX,ccw.site
 DOMAIN-SUFFIX,cf-ns.site
 DOMAIN-SUFFIX,cloud-industry-delivery.site
@@ -8051,6 +8076,7 @@ DOMAIN-SUFFIX,zzzcaculator.top
 DOMAIN-SUFFIX,163cn.tv
 DOMAIN-SUFFIX,acg.tv
 DOMAIN-SUFFIX,aisee.tv
+DOMAIN-SUFFIX,allsaints.tv
 DOMAIN-SUFFIX,b23.tv
 DOMAIN-SUFFIX,chushou.tv
 DOMAIN-SUFFIX,douyu.tv
@@ -8111,6 +8137,7 @@ DOMAIN-SUFFIX,shunjing.xin
 DOMAIN-SUFFIX,xin.xin
 DOMAIN-SUFFIX,yto.xin
 DOMAIN-SUFFIX,ytoluohan.xin
+DOMAIN-SUFFIX,zjxingyun.xin
 DOMAIN-SUFFIX,xn--8y0a063a
 DOMAIN-SUFFIX,xn--9krt00a
 DOMAIN-SUFFIX,xn--fiq64b
@@ -8118,6 +8145,7 @@ DOMAIN-SUFFIX,qq.xn--fiqs8s
 DOMAIN-SUFFIX,xn--fiq53l6wcx3kp9bc7joo6apn8a.xn--fiqs8s
 DOMAIN-SUFFIX,xn--kprv4ewxfr9cpxcc7joo6apn8a.xn--fiqs8s
 DOMAIN-SUFFIX,xn--r70as2s.xn--fiqs8s
+DOMAIN-SUFFIX,asofone.xyz
 DOMAIN,ctdsb.clouddiffuse.xyz
 DOMAIN-SUFFIX,kurogame.xyz
 DOMAIN-SUFFIX,landian.xyz

@@ -1,5 +1,5 @@
 # topic: google
-# domain entries: 866
+# domain entries: 867
 # sources:
 #   resources/bett-rules/domain/google.list
 DOMAIN-SUFFIX,google.ad
@@ -13,6 +13,7 @@ DOMAIN-SUFFIX,api.ai
 DOMAIN-SUFFIX,google.com.ai
 DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,gemma.ai
+DOMAIN-SUFFIX,google.ai
 DOMAIN-SUFFIX,blogspot.al
 DOMAIN-SUFFIX,google.al
 DOMAIN-SUFFIX,youtube.al

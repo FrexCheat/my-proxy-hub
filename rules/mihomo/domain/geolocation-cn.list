@@ -166,6 +166,7 @@
 +.agoraio.cn
 +.ahwang.cn
 +.aichongzoo.cn
++.aipage.cn
 +.aiqicha.cn
 +.airchina.cn
 +.airchinalimited.cn
@@ -177,6 +178,7 @@
 +.alios.cn
 +.alipay.cn
 +.allflow.cn
++.allsaintsapp.cn
 +.alyms.cn
 +.alysm.cn
 +.amazonaws.cn
@@ -199,6 +201,8 @@
 +.ark-doc-resources.cn
 +.arrow.cn
 +.asmlink.cn
++.asofme.cn
++.asofone.cn
 +.aurorapush.cn
 +.autoimg.cn
 +.auxshop.cn
@@ -1304,6 +1308,7 @@
 +.migu.cn
 +.mil.cn
 +.mindspore.cn
++.minimax.cn
 +.mioffice.cn
 +.mirrorcast.cn
 +.mle5p.cn
@@ -1312,6 +1317,7 @@
 +.modelarts-infer.cn
 +.modelarts-maas.cn
 +.modelers.cn
++.modelscope.cn
 +.modernjs.cn
 +.moer.cn
 +.mooc.cn
@@ -1557,6 +1563,7 @@ storage.moegirl.org.cn
 +.shuiyaohuo.cn
 +.shuntu.cn
 +.si12333.cn
++.siliconflow.cn
 +.sina.cn
 +.sinaimg.cn
 +.sinajs.cn
@@ -2377,8 +2384,10 @@ storage.moegirl.org.cn
 +.cn-guangzhou.aliyuncs.com
 +.cn-hangzhou.aliyuncs.com
 +.cn-shanghai.aliyuncs.com
++.dashscope.aliyuncs.com
 +.hotfix-api.aliyuncs.com
 +.log-global.aliyuncs.com
++.cn-beijing.maas.aliyuncs.com
 +.oss-cn-beijing.aliyuncs.com
 +.oss-cn-chengdu.aliyuncs.com
 +.oss-cn-guangzhou.aliyuncs.com
@@ -2404,6 +2413,8 @@ storage.moegirl.org.cn
 +.allawntech.com
 +.allhistory.com
 +.alloyteam.com
++.allsaintsm.com
++.allsaintsmusic.com
 +.allwinnertech.com
 +.allyes.com
 +.alookweb.com
@@ -2470,6 +2481,8 @@ storage.moegirl.org.cn
 +.asklib.com
 +.asklink.com
 +.asktug.com
++.asofme.com
++.asofone.com
 +.astral-vector.com
 +.atianqi.com
 +.atomgit.com
@@ -2512,6 +2525,7 @@ storage.moegirl.org.cn
 +.baidupan.com
 +.baidupcs.com
 +.baidustatic.com
++.baiduyijian.com
 +.baiduyuncdn.com
 +.baifae.com
 +.baifendian.com
@@ -2552,6 +2566,7 @@ storage.moegirl.org.cn
 +.bblmw.com
 +.bce-cdn.com
 +.bcebos.com
++.bcehost.com
 +.bcelive.com
 +.bcfmglobal.com
 +.bcvbw.com
@@ -2842,6 +2857,7 @@ storage.moegirl.org.cn
 +.cctvpic.com
 +.cczq.com
 +.cd120.com
++.cddyjy.com
 +.cdkeynogap.com
 +.cdnbuild.com
 +.cdndm5.com
@@ -2933,6 +2949,7 @@ storage.moegirl.org.cn
 +.cfzq.com
 +.cg3da.com
 +.cgames.com
++.cgsan.com
 +.cgws.com
 +.cgyouxi.com
 +.ch.com
@@ -3272,6 +3289,7 @@ storage.moegirl.org.cn
 +.cybtc.com
 +.cyctapp.com
 +.cyol.com
++.cysuo.com
 +.cyts.com
 +.cztv.com
 +.cztvcdn.com
@@ -4635,6 +4653,7 @@ storage.moegirl.org.cn
 +.kcdnvip.com
 +.kcttpa.com
 +.kd100.com
++.kdgalaxy.com
 +.kdslife.com
 +.ke.com
 +.keboyunxiao.com
@@ -5486,6 +5505,7 @@ xtratime.qcomgeo2.com
 +.qianuni.com
 +.qianwen.com
 +.qianwenai.com
++.qianwenaiapi.com
 +.qianxin.com
 +.qianxincdn.com
 +.qianxuecloud.com
@@ -6000,6 +6020,7 @@ xtratime.qcomgeo2.com
 +.tencentcloudapi.com
 +.tencentcloudclub.com
 +.tencentcloudcr.com
++.tencentcloudmaas.com
 +.tencentcloudmarket.com
 +.tencentcloudns.com
 +.tencentcloudsec.com
@@ -6015,6 +6036,7 @@ xtratime.qcomgeo2.com
 +.tencentelasticsearch.com
 +.tencentid.com
 +.tencentidentity.com
++.tencentmaas.com
 +.tencentmeeting.com
 +.tencentmiying.com
 +.tencentmusic.com
@@ -6807,6 +6829,7 @@ xtratime.qcomgeo2.com
 +.yinxiang.com
 +.yinyuetai.com
 +.yinzhaowang.com
++.yiqiaigc.com
 +.yiqianbao.com
 +.yiqifa.com
 +.yisou.com
@@ -7130,6 +7153,7 @@ xtratime.qcomgeo2.com
 +.dbbuilding.fun
 +.sast.fun
 +.fffff.games
++.allsaints.group
 +.ulife.group
 +.mchost.guru
 +.tcwqqdy.guru
@@ -7958,6 +7982,7 @@ time.xtracloud.net
 +.mcdemo.show
 +.wss.show
 +.sina
++.allsaints.site
 +.ccw.site
 +.cf-ns.site
 +.cloud-industry-delivery.site
@@ -8047,6 +8072,7 @@ time.xtracloud.net
 +.163cn.tv
 +.acg.tv
 +.aisee.tv
++.allsaints.tv
 +.b23.tv
 +.chushou.tv
 +.douyu.tv
@@ -8107,6 +8133,7 @@ time.xtracloud.net
 +.xin.xin
 +.yto.xin
 +.ytoluohan.xin
++.zjxingyun.xin
 +.xn--8y0a063a
 +.xn--9krt00a
 +.xn--fiq64b
@@ -8114,6 +8141,7 @@ time.xtracloud.net
 +.xn--fiq53l6wcx3kp9bc7joo6apn8a.xn--fiqs8s
 +.xn--kprv4ewxfr9cpxcc7joo6apn8a.xn--fiqs8s
 +.xn--r70as2s.xn--fiqs8s
++.asofone.xyz
 ctdsb.clouddiffuse.xyz
 +.kurogame.xyz
 +.landian.xyz

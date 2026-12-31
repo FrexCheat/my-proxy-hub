@@ -1,5 +1,5 @@
 # topic: ai
-# domain entries: 258
+# domain entries: 259
 # sources:
 #   resources/bett-rules/domain/ai.list
 #   resources/custom/domain/ai.list
@@ -17,6 +17,7 @@ DOMAIN-SUFFIX,dify.ai
 DOMAIN-SUFFIX,duck.ai
 DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,gemma.ai
+DOMAIN-SUFFIX,google.ai
 DOMAIN-SUFFIX,grazie.ai
 DOMAIN-SUFFIX,h2o.ai
 DOMAIN-SUFFIX,jasper.ai

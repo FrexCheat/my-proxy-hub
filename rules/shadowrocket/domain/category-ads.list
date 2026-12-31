@@ -1,5 +1,5 @@
 # topic: category-ads
-# domain entries: 1297
+# domain entries: 1291
 # sources:
 #   resources/bett-rules/domain/category-ads.list
 DOMAIN-SUFFIX,adsgram.ai
@@ -58,7 +58,6 @@ DOMAIN-SUFFIX,adsdk.vivo.com.cn
 DOMAIN-SUFFIX,adxlog-adnet.vivo.com.cn
 DOMAIN-SUFFIX,ad.winrar.com.cn
 DOMAIN-SUFFIX,ad.cyapi.cn
-DOMAIN-SUFFIX,datayi.cn
 DOMAIN-SUFFIX,hwpub-s01-drcn.cloud.dbankcloud.cn
 DOMAIN-SUFFIX,recommend-drcn.hms.dbankcloud.cn
 DOMAIN-SUFFIX,adx-drcn.op.dbankcloud.cn
@@ -73,8 +72,6 @@ DOMAIN-SUFFIX,ads.google.cn
 DOMAIN-SUFFIX,adsense.google.cn
 DOMAIN-SUFFIX,adservice.google.cn
 DOMAIN-SUFFIX,googleadsserving.cn
-DOMAIN-SUFFIX,growin.cn
-DOMAIN-SUFFIX,growingio.cn
 DOMAIN-SUFFIX,pgdt.gtimg.cn
 DOMAIN-SUFFIX,ad.hpplay.cn
 DOMAIN-SUFFIX,adc.hpplay.cn
@@ -415,7 +412,6 @@ DOMAIN-SUFFIX,log-sdk.gifshow.com
 DOMAIN-SUFFIX,ad.partner.gifshow.com
 DOMAIN-SUFFIX,ulog-sdk.gifshow.com
 DOMAIN-SUFFIX,ulogjs.gifshow.com
-DOMAIN-SUFFIX,giocdn.com
 DOMAIN-SUFFIX,tracker.gitee.com
 DOMAIN-SUFFIX,insights-collector.gog.com
 DOMAIN-SUFFIX,google-analytics.com
@@ -448,7 +444,6 @@ DOMAIN-SUFFIX,googletraveladservices.com
 DOMAIN-SUFFIX,googletraveladservices-cn.com
 DOMAIN-SUFFIX,googlevads-cn.com
 DOMAIN-SUFFIX,gozendata.com
-DOMAIN-SUFFIX,growingio.com
 DOMAIN-SUFFIX,w1.gskwai.com
 DOMAIN-SUFFIX,beacons.gvt2.com
 DOMAIN-SUFFIX,gz-data.com
@@ -1164,7 +1159,6 @@ DOMAIN,ads-img.mozilla.org
 DOMAIN-SUFFIX,ppoi.org
 DOMAIN-SUFFIX,trustx.org
 DOMAIN-SUFFIX,webvisor.org
-DOMAIN-SUFFIX,gio.ren
 DOMAIN,metrics.21-school.ru
 DOMAIN-SUFFIX,adfox.ru
 DOMAIN-SUFFIX,admetrica.ru
