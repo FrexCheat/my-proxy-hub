@@ -1,5 +1,5 @@
 # topic: google
-# domain entries: 867
+# domain entries: 869
 # sources:
 #   resources/bett-rules/domain/google.list
 DOMAIN-SUFFIX,google.ad
@@ -129,6 +129,7 @@ DOMAIN-SUFFIX,actifio.com
 DOMAIN-SUFFIX,admeld.com
 DOMAIN-SUFFIX,admob.com
 DOMAIN-SUFFIX,admob-cn.com
+DOMAIN-SUFFIX,adsbygoogle.com
 DOMAIN-SUFFIX,adsense.com
 DOMAIN-SUFFIX,adsensecustomsearchads.com
 DOMAIN-SUFFIX,adsenseformobileapps.com
@@ -239,6 +240,7 @@ DOMAIN-SUFFIX,googlee.com
 DOMAIN-SUFFIX,googleearth.com
 DOMAIN-SUFFIX,googlefiber.com
 DOMAIN-SUFFIX,googlefinland.com
+DOMAIN-SUFFIX,googlegroups.com
 DOMAIN-SUFFIX,googlemail.com
 DOMAIN-SUFFIX,googlemaps.com
 DOMAIN-SUFFIX,googleoptimize.com

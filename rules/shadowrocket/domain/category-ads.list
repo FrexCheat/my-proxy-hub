@@ -1,5 +1,5 @@
 # topic: category-ads
-# domain entries: 1291
+# domain entries: 1292
 # sources:
 #   resources/bett-rules/domain/category-ads.list
 DOMAIN-SUFFIX,adsgram.ai
@@ -179,6 +179,7 @@ DOMAIN-SUFFIX,admob-cn.com
 DOMAIN-SUFFIX,adnxs.com
 DOMAIN-SUFFIX,advertising.adobe.com
 DOMAIN-SUFFIX,ads-twitter.com
+DOMAIN-SUFFIX,adsbygoogle.com
 DOMAIN-SUFFIX,adsense.com
 DOMAIN-SUFFIX,adsensecustomsearchads.com
 DOMAIN-SUFFIX,adsenseformobileapps.com

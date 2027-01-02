@@ -1,5 +1,5 @@
 # topic: ai
-# domain entries: 259
+# domain entries: 260
 # sources:
 #   resources/bett-rules/domain/ai.list
 #   resources/custom/domain/ai.list
@@ -50,6 +50,7 @@ DOMAIN-SUFFIX,tripo3d.ai
 DOMAIN-SUFFIX,typesafe.ai
 DOMAIN-SUFFIX,undetectable.ai
 DOMAIN-SUFFIX,vibes.ai
+DOMAIN-SUFFIX,workbuddy.ai
 DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,youmind.ai
 DOMAIN-SUFFIX,claude.app
